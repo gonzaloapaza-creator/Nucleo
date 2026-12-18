@@ -1,28 +1,44 @@
-﻿# Recursos de NÚCLEO · Última luz
+﻿# Créditos de NÚCLEO · Última luz
 
-## Código, narrativa y arte
+## Código y narrativa
 
-La entrega v5 amplía el proyecto local existente de NÚCLEO. Se mantienen HTML, CSS, JavaScript, Canvas 2D y Web Audio. Los capítulos, conversaciones de LITH, objetivos y composiciones de amenazas están escritos específicamente para esta campaña en `js/campaign.js`.
+HTML, CSS, JavaScript, Canvas 2D y Web Audio, sin frameworks. Los capítulos, las conversaciones de LITH, los objetivos y las composiciones de enemigos están escritos para esta campaña en `js/campaign.js`.
 
-Reactor, torreta, enemigos, sombras, materiales y efectos: dibujo procedural de `js/renderer.js`, ampliado por `js/presentation.js`. Los cinco escenarios, interferidores, equipo de refrigeración, terminales de control y vista del taller son dibujos locales. No se añadieron fotografías, sprites descargados ni imágenes generadas externas.
+La v5 amplía una versión anterior de NÚCLEO (v4, el modo clásico de supervivencia). **Pendiente (autor):** indicar la autoría y la licencia de esa versión base; hasta ahora este archivo decía conservar su atribución, pero no la recogía.
 
-Avatar de LITH: formas CSS originales en `css/campaign.css`. Iconos de interfaz: SVG incluidos en `js/config.js`. Iconos de instalación: archivos SVG/PNG existentes en `assets/`.
+## Arte
 
-Tipografía: Bahnschrift, Segoe UI y alternativas del sistema. No se descargan fuentes.
+- **Reactor, torreta, enemigos, escenarios, efectos y vista del taller:** dibujo procedural en `js/renderer.js` y `js/presentation.js`. No hay fotografías ni sprites descargados.
+- **Retratos de LITH:** imágenes generadas con IA (ver «Uso de IA»). Los PNG originales están en `fuente-arte/` y el juego usa copias WebP en `assets/LITH/web/`.
+- **Avatar CSS de LITH** (`css/campaign.css`): formas CSS originales. Solo se muestra si no carga un retrato.
+- **Iconos de la interfaz:** SVG incluidos en `js/config.js`.
+- **Iconos de instalación** (`assets/icon*`): incluidos en el proyecto, sin autor documentado ni metadatos de procedencia.
+- **Tipografía:** fuentes del sistema (Bahnschrift y Segoe UI en Windows; `system-ui` en otros sistemas). No se descargan fuentes.
 
 ## Audio
 
-Música y efectos: síntesis Web Audio local de `js/audio.js` y secuenciación de `js/presentation.js`. Última luz, Entre circuitos, Protocolo activo, Cerco, Centinela y Amanecer son nombres de arreglos originales de esta entrega; no contienen grabaciones de canciones comerciales.
+Música y efectos sintetizados con Web Audio en `js/audio.js` y `js/presentation.js`. Última luz, Entre circuitos, Protocolo activo, Cerco, Centinela y Amanecer son arreglos originales; no hay grabaciones, bancos de sonidos ni música de terceros.
 
-La voz de LITH usa SpeechSynthesis y una voz española con `localService=true` que proporcione el sistema/navegador. No se distribuye ni se genera un archivo de voz. La voz del sistema conserva sus condiciones de uso propias. Si no existe o falla, el juego utiliza subtítulos y una señal sintetizada.
+La voz de LITH usa SpeechSynthesis con una voz española local (`localService=true`) del sistema o del navegador, con sus propias condiciones de uso. No se distribuye ningún archivo de voz. Si no hay voz, el juego usa subtítulos y una señal sintetizada.
 
-No se incorporaron grabaciones, bancos de sonidos ni música de terceros.
+## Uso de IA
+
+### Retratos de LITH
+
+Los 12 retratos de LITH (12 PNG originales y sus 12 WebP) se generaron con **ChatGPT (gpt-image, de OpenAI)**. Lo muestran los metadatos de procedencia C2PA de cada PNG en `fuente-arte/`:
+- herramienta: «ChatGPT» / «gpt-image»;
+- tipo de origen: `trainedAlgorithmicMedia` (contenido generado por un modelo);
+- firma: «OpenAI Media Service API», con marca de agua;
+- fechas: 14 y 15 de noviembre de 2026.
+
+Los WebP de `assets/LITH/web/` son copias reducidas y alineadas de esos PNG, hechas con `tools/build-lith-portraits.cjs`. La conversión no conserva los metadatos; por eso se declara aquí.
+
+### Código
+
+- **Pendiente (autor):** [describe cómo usaste asistentes de IA para escribir el código].
+- Lo que consta en el repositorio: el análisis de la Orden 1 (`docs/ANALISIS.md`, `tools/analisis/`) y la reorganización de la Orden 2 se hicieron con Claude Code (Anthropic), siguiendo las instrucciones del autor. Esos commits llevan la línea «Co-Authored-By: Claude».
 
 ## Dependencias
 
-Para jugar: ninguna dependencia de ejecución, CDN, API, clave, telemetría o servicio externo.
-
-Para pruebas de desarrollo: Playwright (licencia Apache-2.0), declarado en package.json; las pruebas de esta sesión usaron Microsoft Edge instalado en el equipo. El navegador y sus voces no forman parte de los recursos del juego.
-
-Se conserva la atribución del proyecto base y sus recursos existentes. El respaldo original de esta sesión está en `respaldos/antes-campana-20261113-141624/`.
-
+- **Para jugar:** ninguna. No hay CDN, API, claves, telemetría ni servicios externos.
+- **Para desarrollar:** Playwright (licencia Apache-2.0), declarado en `package.json`, para las pruebas de navegador con Edge o Chromium. Ni el navegador ni sus voces forman parte del juego.
