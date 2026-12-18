@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.cjs",
     "test": "node tests/engine.test.cjs && node tests/campaign.test.cjs && node tests/lith-companion.test.cjs && node tests/storage.test.cjs",
+    "test:all": "npm test && npm run test:browser && npm run test:campaign:browser && npm run test:visual",
     "test:browser": "node tests/browser.test.cjs",
     "test:campaign:browser": "node tests/campaign-browser.test.cjs",
     "test:visual": "node tests/visual-review.cjs"

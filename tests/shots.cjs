@@ -3,6 +3,7 @@ const fs = require("node:fs"),
   path = require("node:path"),
   http = require("node:http");
 const { chromium } = require("playwright");
+const { browserPath } = require("./browser-path.cjs");
 const root = path.resolve(__dirname, ".."),
   out = path.resolve(process.env.NUCLEO_TEST_OUTPUT || "test-results/shots");
 const mime = {
@@ -30,7 +31,7 @@ const mime = {
   const base = `http://127.0.0.1:${server.address().port}`;
   const browser = await chromium.launch({
     headless: true,
-    executablePath: process.env.NUCLEO_BROWSER_PATH,
+    executablePath: browserPath(),
     args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"],
   });
   const errors = [];

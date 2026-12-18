@@ -4,6 +4,7 @@ const fs = require("node:fs"),
   http = require("node:http"),
   assert = require("node:assert/strict");
 const { chromium } = require("playwright");
+const { browserPath } = require("./browser-path.cjs");
 const root = path.resolve(__dirname, ".."),
   out = path.resolve(process.env.NUCLEO_TEST_OUTPUT || "test-results");
 const mime = {
@@ -39,11 +40,12 @@ const mime = {
   });
   await new Promise((r) => server.listen(0, "127.0.0.1", r));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const executablePath = browserPath();
   const browser = await chromium.launch({
     headless: true,
-    ...(process.env.NUCLEO_BROWSER_PATH
+    ...(executablePath
       ? {
-          executablePath: process.env.NUCLEO_BROWSER_PATH,
+          executablePath,
           args: [
             "--no-sandbox",
             "--disable-dev-shm-usage",

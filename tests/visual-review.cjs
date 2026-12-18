@@ -1,5 +1,6 @@
 /* Estados construidos para revisar presentación; no son evidencia de balance. */
 const { chromium } = require('playwright');
+const { browserPath } = require("./browser-path.cjs");
 const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
 const { spawn } = require('node:child_process');
 const root = path.resolve(__dirname, '..');
@@ -50,7 +51,7 @@ function checkGeometry(g,tag){
 (async () => {
  fs.mkdirSync(out,{recursive:true});
  const server = spawn(process.execPath,['server.cjs'],{cwd:root,env:{...process.env,PORT:'3097'},stdio:'ignore'});
- const browser = await chromium.launch({headless:true, executablePath:process.env.NUCLEO_BROWSER_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',args:['--enable-unsafe-swiftshader']});
+ const browser = await chromium.launch({headless:true, executablePath:browserPath(),args:['--enable-unsafe-swiftshader']});
  const errors = [], report = [];
  try {
   for (const [physicalWidth,physicalHeight,zoom] of variants) {

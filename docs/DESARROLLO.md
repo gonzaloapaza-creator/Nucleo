@@ -44,6 +44,7 @@ Flujo de una partida: `Engine.emit(tipo, datos)` → `app.event()` → `renderer
 |---|---|
 | `npm start` | Sirve el juego en http://localhost:3000 |
 | `npm test` | Pruebas de lógica en Node: motor, campaña, compañera y guardado (unos segundos) |
+| `npm run test:all` | **Todas las pruebas**: lógica, navegador, campaña en navegador y revisión visual (unos 2,5 min). Obligatorio antes de unir a `main` |
 | `npm run test:browser` | Interfaz completa en un navegador sin ventana: controles, taller, tamaños, sin conexión |
 | `npm run test:campaign:browser` | Campaña de principio a fin en el navegador, guardado, táctil y `file://` |
 | `npm run test:visual` | Revisión de diseño en 7 resoluciones; galería en `test-results/diseno/index.html` |
@@ -51,7 +52,12 @@ Flujo de una partida: `Engine.emit(tipo, datos)` → `app.event()` → `renderer
 | `node tools/build-lith-portraits.cjs` | Regenera los retratos WebP |
 | `node tools/analisis/simular.cjs 10` | Simula campañas y supervivencia con varios perfiles de jugador |
 
-Las pruebas de navegador necesitan Edge o Chromium: definen el navegador con la variable `NUCLEO_BROWSER_PATH`. Todas levantan su propio servidor local y usan perfiles temporales; nunca tocan el perfil personal del navegador. Las capturas y los informes van a `test-results/`, que no se versiona.
+Las pruebas de navegador eligen el navegador con `tests/browser-path.cjs`, en este orden:
+1. `NUCLEO_BROWSER_PATH`, si está definida (si apunta a un archivo inexistente, la prueba falla con un mensaje claro);
+2. Microsoft Edge en su ruta de Windows;
+3. el Chromium propio de Playwright, que hay que instalar una vez con `npx playwright install chromium`.
+
+Cada ejecución indica al empezar qué navegador usa. Todas levantan su propio servidor local y usan perfiles temporales; nunca tocan el perfil personal del navegador. Las capturas y los informes van a `test-results/`, que no se versiona.
 
 ## Pruebas
 

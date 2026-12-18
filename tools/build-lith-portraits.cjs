@@ -1,6 +1,7 @@
 /* Genera assets/LITH/web/*.webp: copias alineadas y reducidas de los retratos originales.
    Los originales están en fuente-arte/ (no se publican) y no se modifican. Requiere Playwright y Edge/Chromium (solo desarrollo).
    Uso: node tools/build-lith-portraits.cjs [--check]  (--check genera además una superposición para revisar el encuadre). */
+const {browserPath}=require("../tests/browser-path.cjs");
 const {chromium}=require("playwright"),path=require("node:path"),fs=require("node:fs"),http=require("node:http");
 const root=path.resolve(__dirname,".."),dir=path.join(root,"fuente-arte"),out=path.join(root,"assets","LITH","web");
 const OUT_W=480,OUT_H=525; // Misma proporción que los originales 1199×1312.
@@ -24,7 +25,7 @@ const MAP=[
  fs.mkdirSync(out,{recursive:true});
  const server=http.createServer((req,res)=>{if(req.url==="/"){res.writeHead(200,{"Content-Type":"text/html"});res.end("<html><body></body></html>");return;}let buf=null;try{buf=fs.readFileSync(path.join(dir,decodeURIComponent(req.url.slice(1))));}catch{}if(!buf){res.writeHead(404).end();return;}res.writeHead(200,{"Content-Type":"image/png"});res.end(buf);});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port+"/";
- const browser=await chromium.launch({headless:true,executablePath:process.env.NUCLEO_BROWSER_PATH||"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"});
+ const browser=await chromium.launch({headless:true,executablePath:browserPath()});
  try{
   const p=await browser.newPage();await p.goto(base);
   const render=async(file,blendWith=null)=>p.evaluate(async({src,src2,W,H,SQ})=>{

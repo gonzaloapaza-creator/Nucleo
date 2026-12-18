@@ -1,4 +1,5 @@
 /* Capturas de revisión visual de LITH, menú y taller. Solo desarrollo: node tests/lith-shots.cjs */
+const {browserPath}=require("./browser-path.cjs");
 const {chromium}=require("playwright"),fs=require("node:fs"),path=require("node:path"),http=require("node:http");
 const root=path.resolve(__dirname,".."),out=path.join(root,"test-results","lith");
 const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".webp":"image/webp",".webmanifest":"application/manifest+json"};
@@ -6,7 +7,7 @@ const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg"
  fs.mkdirSync(out,{recursive:true});
  const server=http.createServer((req,res)=>{const file=path.resolve(root,"."+decodeURIComponent(new URL(req.url,"http://localhost").pathname).replace(/\/$/,"/index.html"));if(!file.startsWith(root+path.sep)){res.writeHead(403).end();return;}try{const data=fs.readFileSync(file);res.writeHead(200,{"Content-Type":mime[path.extname(file)]||"text/plain"});res.end(data);}catch{res.writeHead(404).end();}});
  await new Promise(r=>server.listen(0,"127.0.0.1",r));const base="http://127.0.0.1:"+server.address().port;
- const browser=await chromium.launch({headless:true,executablePath:process.env.NUCLEO_BROWSER_PATH||"C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe",args:["--enable-unsafe-swiftshader"]});
+ const browser=await chromium.launch({headless:true,executablePath:browserPath(),args:["--enable-unsafe-swiftshader"]});
  const errors=[];
  try{
   for(const [w,h,mobile] of [[1366,768,false],[844,390,true],[640,360,true],[390,844,true]]){

@@ -14,6 +14,7 @@ Sin cambios de jugabilidad: mismo balance, mismos controles y mismos guardados.
 - **Service Worker.** Prefijo de caché nuevo; al activarse, también borra las cachés del prefijo anterior.
 - **Documentación.** README para jugadores, `docs/DESARROLLO.md` y este registro. `LEEME.md` y `VERIFICACION.md` se fusionaron aquí y se eliminó una ruta personal.
 - **Créditos.** `CREDITOS.md` dice ahora la verdad: los 12 retratos de LITH (PNG y WebP) se generaron con ChatGPT (gpt-image), como muestran sus metadatos C2PA. Nueva sección «Uso de IA».
+- **Pruebas.** Las de navegador usan `NUCLEO_BROWSER_PATH` si existe; si no, Edge en su ruta de Windows; y si no, el Chromium de Playwright (`tests/browser-path.cjs`). Nuevo `npm run test:all`.
 
 ## Orden 1 · 2026-12-17 · Análisis
 
