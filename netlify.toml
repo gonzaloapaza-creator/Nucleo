@@ -11,3 +11,10 @@
   for = "/index.html"
   [headers.values]
     Cache-Control = "no-cache"
+
+# fuente-arte/ guarda los originales de los retratos de LITH: no se sirve.
+[[redirects]]
+  from = "/fuente-arte/*"
+  to = "/404"
+  status = 404
+  force = true

@@ -3,7 +3,7 @@
 (() => {
   const N = window.Nucleo;
   N.LITH_DIR = "assets/LITH/web/";
-  // Copias alineadas de assets/LITH/web (ver tools/build-lith-portraits.cjs). "source" es el original conservado.
+  // Copias alineadas de assets/LITH/web (ver tools/build-lith-portraits.cjs). "source" es el original, guardado en fuente-arte/ (no se publica).
   N.LITH_PORTRAITS = Object.freeze({
     base: { file: "lith-base.webp", source: "Retrato chibi de LITH con sonrisa serena.png", use: "Expresión base y presentación" },
     talk: { file: "lith-talk.webp", source: "Androide chibi hablando con brillo rojo.png", use: "Diálogo normal" },

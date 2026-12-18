@@ -1,8 +1,8 @@
 /* Genera assets/LITH/web/*.webp: copias alineadas y reducidas de los retratos originales.
-   Los originales de assets/LITH/ no se modifican. Requiere Playwright y Edge/Chromium (solo desarrollo).
+   Los originales están en fuente-arte/ (no se publican) y no se modifican. Requiere Playwright y Edge/Chromium (solo desarrollo).
    Uso: node tools/build-lith-portraits.cjs [--check]  (--check genera además una superposición para revisar el encuadre). */
 const {chromium}=require("playwright"),path=require("node:path"),fs=require("node:fs"),http=require("node:http");
-const root=path.resolve(__dirname,".."),dir=path.join(root,"assets","LITH"),out=path.join(dir,"web");
+const root=path.resolve(__dirname,".."),dir=path.join(root,"fuente-arte"),out=path.join(root,"assets","LITH","web");
 const OUT_W=480,OUT_H=525; // Misma proporción que los originales 1199×1312.
 // Los dos retratos cuadrados (1254×1254) tienen la cara algo más pequeña y centrada: se escalan y desplazan para alinear ojos y hombros.
 const SQUARE={scale:1.1,dx:-34,dy:-21};
