@@ -33,14 +33,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .mission-hud p{font-size:14px;line-height:1.35}
 .mission-hud small{font-size:13px;line-height:1.4}
 .mission-hud progress{margin:8px 0 0}
-.aura-panel{left:16px;width:244px;bottom:156px;min-height:92px;align-items:center;padding:10px}
-.aura-message p{font-size:14px;line-height:1.35}
-.aura-message>strong{font-size:13px}
-.aura-message small{display:none}
+.lith-panel{left:16px;width:244px;bottom:156px;min-height:92px;align-items:center;padding:10px}
+.lith-message p{font-size:14px;line-height:1.35}
+.lith-message>strong{font-size:13px}
+.lith-message small{display:none}
 .lith-combat{width:48px;height:58px}
 #auto{min-height:44px}
-#auraButtonText strong{font-size:13px}
-#auraButtonText small{font-size:11px;letter-spacing:0}
+#lithButtonText strong{font-size:13px}
+#lithButtonText small{font-size:11px;letter-spacing:0}
 .combat-center{max-width:300px;font-size:12px}
 .aim-panel{width:244px}
 #manual{display:none}
@@ -61,7 +61,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{ou
 .forecast h3{font-size:16px}
 .lith-advice{margin:10px 0;gap:8px}
 .lith-advice .lith-large{width:76px}
-.aura-recommendation{font-size:13px;padding:8px;line-height:1.4}
+.lith-recommendation{font-size:13px;padding:8px;line-height:1.4}
 .shop-main{gap:10px}
 .upgrade-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .upgrade{padding:12px}
@@ -87,10 +87,10 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
  .mission-hud p{font-size:13px;margin:3px 0}.mission-hud small{font-size:12px;margin-top:3px}.mission-hud progress{margin-top:4px}
  #bossHud{left:10px;right:auto;top:calc(var(--mission-bottom,214px) + 6px);bottom:auto;width:calc(100% - 20px);transform:none;padding:4px 8px}
  #bossHud .boss-phases{display:none}
- .aura-panel,.touch-manual .aura-panel{left:112px;right:10px;bottom:96px;width:auto;max-width:none;min-height:82px;padding:7px;gap:6px}
- .touch-manual .aura-face{display:block}.lith-combat{width:40px;height:52px}
- .aura-message p{font-size:12px;line-height:1.3}.aura-message>strong{font-size:12px}
- .left-handed .aura-panel,.left-handed.touch-manual .aura-panel{left:10px;right:112px}
+ .lith-panel,.touch-manual .lith-panel{left:112px;right:10px;bottom:96px;width:auto;max-width:none;min-height:82px;padding:7px;gap:6px}
+ .touch-manual .lith-face{display:block}.lith-combat{width:40px;height:52px}
+ .lith-message p{font-size:12px;line-height:1.3}.lith-message>strong{font-size:12px}
+ .left-handed .lith-panel,.left-handed.touch-manual .lith-panel{left:10px;right:112px}
  .touch-manual .joystick{bottom:88px;left:20px;width:78px;height:78px}
  .touch-manual .joystick #stick{width:34px;height:34px;margin:-17px;left:50%;top:50%}
  .left-handed.touch-manual .joystick{left:auto;right:20px}
@@ -102,7 +102,7 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
  body[data-screen="combat"] .toast{left:10px;right:10px;top:auto;bottom:calc(var(--companion-bottom,178px) + 6px);width:auto;max-width:none;font-size:12px;padding:6px 10px}
 }
 @media(min-width:701px) and (orientation:portrait){
- .aura-panel,.touch-manual .aura-panel{bottom:156px}
+ .lith-panel,.touch-manual .lith-panel{bottom:156px}
 }
 @media(max-width:700px) and (orientation:portrait){
  .launch-card{padding:16px}.launch-card h1{font-size:44px}.hero-copy{font-size:13px}
@@ -125,8 +125,8 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
 }
 @media(max-width:370px) and (orientation:portrait){
  .touch-manual .aim-panel,.aim-panel{width:160px}.pulse-button{min-width:116px;padding:8px}
- #auraButtonText strong{font-size:11px}#auraButtonText small{font-size:10px}.aura-panel,.touch-manual .aura-panel{left:100px;min-height:78px}
- .lith-combat{width:30px;height:42px}.aura-message p{font-size:11px}.touch-manual .joystick{left:14px;width:72px;height:72px}
+ #lithButtonText strong{font-size:11px}#lithButtonText small{font-size:10px}.lith-panel,.touch-manual .lith-panel{left:100px;min-height:78px}
+ .lith-combat{width:30px;height:42px}.lith-message p{font-size:11px}.touch-manual .joystick{left:14px;width:72px;height:72px}
 }
 @media(max-height:600px) and (orientation:landscape),(max-width:1100px) and (max-height:700px) and (orientation:landscape){
  .menu-screen{display:grid;grid-template-columns:minmax(300px,460px) 1fr;align-items:start}
@@ -139,7 +139,7 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
  .hud-center,.hud-economy{padding:5px 9px;gap:10px}.stat>span{font-size:10px}.stat>strong{font-size:21px}
  .mission-hud{left:12px;width:200px;padding:7px 9px}.mission-hud strong{font-size:13px}.mission-hud span{font-size:11px}.mission-hud p{font-size:12px}.mission-hud small{font-size:11px}
  .mission-hud #missionPhase{display:none}.mission-hud p{margin:3px 0}.mission-hud progress{margin-top:4px}
- .aura-panel,.touch-manual .aura-panel{left:12px;bottom:89px;width:200px;min-height:64px;padding:6px;gap:6px}.aura-message p{font-size:11px}.lith-combat{width:36px;height:44px}
+ .lith-panel,.touch-manual .lith-panel{left:12px;bottom:89px;width:200px;min-height:64px;padding:6px;gap:6px}.lith-message p{font-size:11px}.lith-combat{width:36px;height:44px}
  .aim-panel,.touch-manual .aim-panel{width:200px}.aim-panel .segmented button{min-height:44px}
  .combat-controls{bottom:max(8px,var(--safe-b));left:max(12px,var(--safe-l));right:max(12px,var(--safe-r))}
  .aim-panel{padding:5px}
@@ -148,20 +148,20 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
  .aim-panel:has(#auto[aria-pressed="true"]) .segmented{display:none}
  .touch-manual .aim-panel{position:absolute;bottom:0;left:0;right:auto}
  .touch-manual .combat-controls{min-height:68px}
- #auraButtonText strong{font-size:12px}#auraButtonText small{font-size:10px}
+ #lithButtonText strong{font-size:12px}#lithButtonText small{font-size:10px}
  #bossHud{top:calc(var(--hud-bottom,60px) + 5px);left:auto;right:12px;bottom:auto;width:174px;padding:5px 8px;transform:none}
  #bossHud>div:first-child{font-size:10px}#bossHud .boss-phases{display:none}
  .touch-manual .joystick{right:24px;left:auto;bottom:76px;width:72px;height:72px}
  .left-handed.touch-manual .joystick{left:24px;right:auto}
  .left-handed.touch-manual .aim-panel{left:auto;right:0}
- .left-handed .aura-panel,.left-handed.touch-manual .aura-panel{left:auto;right:12px}
+ .left-handed .lith-panel,.left-handed.touch-manual .lith-panel{left:auto;right:12px}
  body[data-screen="combat"] .toast{left:12px;right:auto;top:calc(var(--hud-bottom,60px) + 122px);bottom:auto;max-width:200px;font-size:11px;padding:5px 7px}
  .pulse-button{min-height:48px}.combat-center{display:none}
  .shop-screen{display:grid;grid-template-columns:220px 1fr;gap:14px}.shop-intro h2{font-size:23px}.shop-intro>.muted{font-size:12px}
  .upgrade-grid{grid-template-columns:repeat(2,minmax(0,1fr));overflow:auto}.upgrade{padding:10px}.upgrade h3{font-size:14px}.upgrade .upgrade-detail{display:block;font-size:12px}
  .upgrade .upgrade-value{font-size:18px}.upgrade button{min-height:44px}.upgrade-reason{font-size:11px}
  .shop-bottom{padding:6px;gap:6px}.shop-bottom>span{font-size:11px}.shop-bottom button{min-width:155px;font-size:13px}
- .lith-advice .lith-large{width:56px}.aura-recommendation{font-size:12px}#shopPreview{height:90px}
+ .lith-advice .lith-large{width:56px}.lith-recommendation{font-size:12px}#shopPreview{height:90px}
  .wave-banner{display:none}
  .left-handed .mission-hud{left:auto;right:12px}
  .left-handed #bossHud{left:12px;right:auto}
@@ -172,7 +172,7 @@ body[data-screen="combat"] .toast{left:16px;right:auto;top:calc(var(--hud-bottom
  .mission-hud{padding:5px 9px}.mission-hud strong{font-size:12px;line-height:1.2}
  .mission-hud p{font-size:11px;line-height:1.25;margin:2px 0}.mission-hud progress{margin-top:3px}
  .mission-hud small{font-size:10px;line-height:1.2;margin-top:3px}
- .aura-panel,.touch-manual .aura-panel{padding:5px;min-height:60px}.lith-combat{width:28px;height:38px}
- .aura-message p{font-size:10px;line-height:1.2}.aura-message>strong{font-size:11px;line-height:1.15}
+ .lith-panel,.touch-manual .lith-panel{padding:5px;min-height:60px}.lith-combat{width:28px;height:38px}
+ .lith-message p{font-size:10px;line-height:1.2}.lith-message>strong{font-size:11px;line-height:1.15}
  .touch-manual .joystick{bottom:62px}
 }

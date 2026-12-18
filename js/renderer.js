@@ -118,7 +118,7 @@
         const boss = box("bossHud");
         if (boss) top = Math.max(top, boss.bottom + 8);
         bottom = 212;
-        const companion = box("auraPanel");
+        const companion = box("lithPanel");
         if (companion) {
           const companionBottom=this.height-companion.top;
           document.documentElement.style.setProperty("--companion-bottom",`${companionBottom}px`);

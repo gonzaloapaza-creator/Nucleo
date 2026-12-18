@@ -1,7 +1,7 @@
 ﻿/* Campaña Última luz: datos locales, independientes del motor. R-04 permanece en el refugio. */
 (() => {
   const N = window.Nucleo;
-  N.AURA = Object.freeze({ capacity: 100, duration: 8, recharge: 35, warning: 3, queueLimit: 4 });
+  N.LITH = Object.freeze({ capacity: 100, duration: 8, recharge: 35, warning: 3, queueLimit: 4 });
   N.CAMPAIGN_BALANCE = Object.freeze({ startupSeconds: 27, transmissionSeconds: 46, linksSeconds: 36, evacuationSeconds: 72, reinforcementSeconds: 3.5, auxiliaryRadius: 24, weaponRange: 470, controllerGuardSeconds: 1.4 });
   N.CHAPTERS = [
     { id: 1, title: "DESPERTAR", sector: "Cámara principal · Reactor R-04", scenario: "reactor",
@@ -71,7 +71,7 @@
         ["boss","shooter","tank","support","fast","scout"]
       ] }
   ];
-  N.AURA_DIALOGUE = {
+  N.LITH_DIALOGUE = {
     chapterStart: ["Enlace defensivo confirmado. Revisa el objetivo del sector.", 70, 5],
     firstEnemy: ["Máquina identificada.", 30, 18],
     dangerousAttack: ["Descarga inminente. El pulso puede interceptarla.", 90, 12],
@@ -79,10 +79,10 @@
     objectiveDanger: ["La refrigeración está recibiendo daño. Protege el equipo.", 100, 12],
     jammerActive: ["Interferidor activo. Elimina las antenas rosas.", 90, 8],
     signalRestored: ["La transmisión vuelve a avanzar.", 75, 8],
-    auraReady: ["Asistencia lista.", 80, 5],
-    auraActive: ["Tomo el control. Vigila el perímetro.", 95, 1],
-    auraWarning: ["Te devuelvo el control en tres segundos.", 100, 1],
-    auraEnd: ["Control manual. Recuperando energía.", 100, 1],
+    lithReady: ["Asistencia lista.", 80, 5],
+    lithActive: ["Tomo el control. Vigila el perímetro.", 95, 1],
+    lithWarning: ["Te devuelvo el control en tres segundos.", 100, 1],
+    lithEnd: ["Control manual. Recuperando energía.", 100, 1],
     linkRecovered: ["Enlace recuperado. Una rama del protocolo ha quedado aislada.", 80, 3],
     heal: ["El soporte está reparando al grupo.", 60, 18],
     chapterEnd: ["Objetivo completado. Buen trabajo, operador.", 95, 3],

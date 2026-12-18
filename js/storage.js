@@ -1,16 +1,21 @@
-﻿/* Persistencia v5. Slots independientes; las claves clásicas v4 nunca se eliminan. */
+﻿/* Persistencia v5. Slots independientes; las claves clásicas v4 nunca se eliminan.
+   Renombrado aura -> lith (v5.1): las claves nucleo-v5-* y nucleo-v4-preferences no cambian. Al leer,
+   el campo "aura" del estado y la preferencia "auraVoice" se traducen a "lith" y "lithVoice"; al guardar
+   se escribe el nombre nuevo. Ver tests/storage.test.cjs y tests/fixtures/guardado-v5-aura.json. */
 (() => {
   const N = window.Nucleo, V5 = "nucleo-v5-", OLD = "nucleo-v4-";
   const clone = x => JSON.parse(JSON.stringify(x));
   const object = x => x && typeof x === "object" && !Array.isArray(x);
   const num = (x,min=0,max=1e15) => typeof x === "number" && Number.isFinite(x) && x >= min && x <= max;
+  const upgradeState = s => { if(object(s)&&!Object.hasOwn(s,"lith")&&object(s.aura)){s.lith=s.aura;delete s.aura;} return s; };
   const readKey = (key,fallback=null) => { try { const text=localStorage.getItem(key); if(text?.length>2000000)return fallback; return JSON.parse(text)??fallback; } catch { return fallback; } };
   const writeKey = (key,value) => { try { localStorage.setItem(key,JSON.stringify(value)); return true; } catch { return false; } };
   const removeKey = key => { try { localStorage.removeItem(key); return true; } catch { return false; } };
-  const defaults = { mode:"normal",auto:false,permanentAssist:false,priority:"danger",sound:true,master:80,music:28,sfx:65,ambient:45,voice:75,auraVoice:true,advice:"normal",holdFire:false,quality:"auto",motion:"system",shake:true,flashes:true,particles:true,reticle:true,leftHanded:false,touchStick:true,wakeLock:true,tutorialSeen:false };
+  const defaults = { mode:"normal",auto:false,permanentAssist:false,priority:"danger",sound:true,master:80,music:28,sfx:65,ambient:45,voice:75,lithVoice:true,advice:"normal",holdFire:false,quality:"auto",motion:"system",shake:true,flashes:true,particles:true,reticle:true,leftHanded:false,touchStick:true,wakeLock:true,tutorialSeen:false };
   function preferences() {
     const p={...defaults}; let raw=readKey(OLD+"preferences");
     if(!object(raw)) { const old=readKey("nucleo-preferences-v1"); raw=object(old)?{...old,sfx:old.volume}:{}; }
+    if(typeof raw.lithVoice!=="boolean"&&typeof raw.auraVoice==="boolean")raw={...raw,lithVoice:raw.auraVoice};
     for(const k of Object.keys(defaults)) {
       if(typeof defaults[k]==="boolean" && typeof raw[k]==="boolean")p[k]=raw[k];
     }
@@ -27,7 +32,7 @@
     if(!Array.isArray(s.relicOptions)||s.relicOptions.length>5||!s.relicOptions.every(k=>Object.hasOwn(N.RELICS,k))||s.pendingRelic&&!s.relicOptions.length)return false;
     if(legacy)return true;
     if(!["campaign","survival"].includes(s.playlist)||s.replay!==false||typeof s.assisted!=="boolean"||typeof s.permanentAssist!=="boolean"||s.permanentAssist&&!s.assisted)return false;
-    const a=s.aura;
+    const a=s.lith;
     if(!object(a)||!num(a.charge,0,100)||!num(a.remaining,0,8)||!["ready","active","charging"].includes(a.state)||a.remaining>0&&a.state!=="active"||a.state==="ready"&&a.charge<99.99999)return false;
     if(!["menu","shop","chapterEnd"].includes(s.phase))return false;
     if(s.playlist==="campaign"){
@@ -45,7 +50,7 @@
     if(readKey(V5+"migrated")===true)return;
     const raw=readKey(OLD+"checkpoint");
     if(raw?.version===4&&validState(raw.state,true)&&!readKey(V5+"survival-checkpoint")) {
-      const s=clone(raw.state); Object.assign(s,{playlist:"survival",chapter:1,stage:0,replay:false,assisted:false,permanentAssist:false,auto:false,aura:{charge:100,remaining:0,state:"ready",warned:false},phase:"shop",classicOrigin:true});
+      const s=clone(raw.state); Object.assign(s,{playlist:"survival",chapter:1,stage:0,replay:false,assisted:false,permanentAssist:false,auto:false,lith:{charge:100,remaining:0,state:"ready",warned:false},phase:"shop",classicOrigin:true});
       if(!writeKey(V5+"survival-checkpoint",{version:5,state:s,savedAt:new Date().toISOString()}))return;
     }
     writeKey(V5+"migrated",true);
@@ -54,13 +59,14 @@
     migrate();
     if(!["campaign","survival"].includes(playlist))return null;
     const cp=readKey(V5+playlist+"-checkpoint");
+    if(object(cp))upgradeState(cp.state);
     return cp?.version===5&&cp.state?.playlist===playlist&&validState(cp.state)&&(playlist!=="campaign"||cp.state.chapter<=progress().unlocked)?cp:null;
   }
   function legacyCheckpoint() {
     const cp=readKey(OLD+"checkpoint");
     if(cp?.version!==4||!validState(cp.state,true))return null;
     const state=clone(cp.state);
-    Object.assign(state,{playlist:"survival",chapter:1,stage:0,replay:false,assisted:false,permanentAssist:false,auto:false,aura:{charge:100,remaining:0,state:"ready",warned:false},phase:"shop",classicOrigin:true});
+    Object.assign(state,{playlist:"survival",chapter:1,stage:0,replay:false,assisted:false,permanentAssist:false,auto:false,lith:{charge:100,remaining:0,state:"ready",warned:false},phase:"shop",classicOrigin:true});
     return {version:5,state,savedAt:cp.savedAt};
   }
   function progress() {

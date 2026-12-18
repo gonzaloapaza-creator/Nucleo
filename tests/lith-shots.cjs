@@ -18,10 +18,10 @@ const mime={".html":"text/html",".js":"text/javascript",".css":"text/css",".svg"
    await p.evaluate(()=>{const e=Nucleo.app.engine;for(let i=0;i<3*120;i++)e.update(1/120);});await shot("combat-talk");
    await p.keyboard.press("a");await p.waitForTimeout(300);await shot("combat-active");
    // Sin aniquilar la fase: se fuerzan los avisos de fin, crítico y repetición limitada de la alarma.
-   await p.evaluate(()=>{const a=Nucleo.app.aura,e=Nucleo.app.engine;e.cancelAura();a.clear();a.event("auraEnd",null,e.s);});await p.waitForTimeout(300);await shot("combat-end");
-   await p.evaluate(()=>{const a=Nucleo.app.aura,e=Nucleo.app.engine;a.clear();e.s.hp=20;a.event("critical",null,e.s);});await p.waitForTimeout(300);await shot("combat-critical");
-   const second=await p.evaluate(()=>{const a=Nucleo.app.aura,e=Nucleo.app.engine;a.clear();a.cooldowns.clear();a.event("critical",null,e.s);return a.current?.expression;});console.log(tag,"segunda alarma →",second);
-   await p.evaluate(()=>{const e=Nucleo.app.engine;e.s.hp=100;Nucleo.app.aura.clear();});
+   await p.evaluate(()=>{const a=Nucleo.app.companion,e=Nucleo.app.engine;e.cancelLith();a.clear();a.event("lithEnd",null,e.s);});await p.waitForTimeout(300);await shot("combat-end");
+   await p.evaluate(()=>{const a=Nucleo.app.companion,e=Nucleo.app.engine;a.clear();e.s.hp=20;a.event("critical",null,e.s);});await p.waitForTimeout(300);await shot("combat-critical");
+   const second=await p.evaluate(()=>{const a=Nucleo.app.companion,e=Nucleo.app.engine;a.clear();a.cooldowns.clear();a.event("critical",null,e.s);return a.current?.expression;});console.log(tag,"segunda alarma →",second);
+   await p.evaluate(()=>{const e=Nucleo.app.engine;e.s.hp=100;Nucleo.app.companion.clear();});
    const status=await p.evaluate(()=>Nucleo.lithStatus());console.log(tag,"retratos:",JSON.stringify(status));
    await p.evaluate(()=>{const e=Nucleo.app.engine;e.queue=[];e.spawns=[];e.enemies=[];e.projectiles=[];e.update(1/120);});await p.waitForTimeout(300);await shot("shop");
    await p.locator("#buy-damage").click().catch(()=>{});await p.waitForTimeout(250);await shot("shop-bought");

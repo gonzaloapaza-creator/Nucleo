@@ -45,10 +45,10 @@ const ADVANCE = ({ seconds, until, fire = true }) => {
 
 const MEASURE = () => {
   const r = Nucleo.app.renderer, N = Nucleo, vis = (sel) => { const el = document.querySelector(sel); if (!el || !el.getClientRects().length) return null; const st = getComputedStyle(el); if (st.visibility === "hidden" || st.display === "none") return null; const b = el.getBoundingClientRect(); return { x: Math.round(b.x), y: Math.round(b.y), w: Math.round(b.width), h: Math.round(b.height), bottom: Math.round(b.bottom), right: Math.round(b.right) }; };
-  const els = Object.fromEntries(["#hud", "#missionHud", "#bossHud", "#auraPanel", "#combatControls", "#joystick", "#stick", ".joystick small", ".aim-panel", "#pulse", "#toast", "#waveBanner"].map((s) => [s, vis(s)]));
+  const els = Object.fromEntries(["#hud", "#missionHud", "#bossHud", "#lithPanel", "#combatControls", "#joystick", "#stick", ".joystick small", ".aim-panel", "#pulse", "#toast", "#waveBanner"].map((s) => [s, vis(s)]));
   const H = innerHeight, W = innerWidth;
   const topBand = Math.max(0, ...["#hud", "#missionHud", "#bossHud"].map((s) => els[s]?.bottom || 0));
-  const bottomTop = Math.min(H, ...["#combatControls", "#joystick", "#auraPanel", ".aim-panel", "#pulse"].map((s) => els[s]?.y ?? H));
+  const bottomTop = Math.min(H, ...["#combatControls", "#joystick", "#lithPanel", ".aim-panel", "#pulse"].map((s) => els[s]?.y ?? H));
   const pf = r.playfield, field = { diameter: Math.round(pf.right - pf.left) };
   const sizePx = (t) => { const rad = N.ENEMIES[t].radius; const sz = t === "fragment" ? Math.min(rad + 5, Math.max(rad * 1.3, 4 / r.scale)) : rad + Math.min(4, rad * 0.3); return Math.round(2 * sz * r.scale * 10) / 10; };
   const knob = els["#stick"], label = els[".joystick small"];
@@ -60,7 +60,7 @@ const MEASURE = () => {
     spawnCircleDiameterPx: Math.round(2 * N.WORLD.spawnRadius * r.scale), enemyDiameterPx: Object.fromEntries(["scout", "fast", "tank", "shooter", "splitter", "support", "fragment", "boss"].map((t) => [t, sizePx(t)])),
     uiTopBandPx: topBand, uiBottomBandPx: H - bottomTop, uiBandsShareOfHeight: Math.round(((topBand + (H - bottomTop)) / H) * 100),
     joystickLabelOverlapPx: overlap, elements: els,
-    texts: { pulse: document.querySelector("#pulseText")?.textContent, hint: document.querySelector("#combatHint")?.textContent, aura: document.querySelector("#auraButtonState")?.textContent, subtitle: document.querySelector("#auraSubtitle")?.textContent, pulseTitle: document.querySelector("#pulse")?.title },
+    texts: { pulse: document.querySelector("#pulseText")?.textContent, hint: document.querySelector("#combatHint")?.textContent, lith: document.querySelector("#lithButtonState")?.textContent, subtitle: document.querySelector("#lithSubtitle")?.textContent, pulseTitle: document.querySelector("#pulse")?.title },
     fonts: { bahnschriftAvailable: document.fonts.check("16px Bahnschrift"), heading: font("h1"), body: font("body") },
   };
 };

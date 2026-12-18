@@ -29,17 +29,17 @@
 .lith-large{width:112px;aspect-ratio:480/525}
 .lith-combat{width:48px;height:48px;border-radius:9px;border-color:#3a6c88}
 .lith-combat img{transform:scale(2.05);transform-origin:50% 15%}
-.aura-face{position:relative;flex-shrink:0}
-.aura-face .aura-avatar{display:none}
-.lith-combat.is-missing+.aura-avatar{display:block}
-.aura-panel{opacity:0;transform:translateY(8px);visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
-.aura-panel.show{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .18s ease,visibility 0s}
+.lith-face{position:relative;flex-shrink:0}
+.lith-face .lith-avatar{display:none}
+.lith-combat.is-missing+.lith-avatar{display:block}
+.lith-panel{opacity:0;transform:translateY(8px);visibility:hidden;transition:opacity .18s ease,transform .18s ease,visibility 0s linear .18s}
+.lith-panel.show{opacity:1;transform:none;visibility:visible;transition:opacity .18s ease,transform .18s ease,visibility 0s}
 [data-state="alert"] .lith-combat{border-color:var(--accent);box-shadow:0 0 8px #ffad5250}
 [data-state="controlling"] .lith-combat{border-color:#78e0ff;box-shadow:0 0 8px #46c7ff70}
-body.reduced-motion .lith-portrait img,body.reduced-motion .aura-panel{transition:none}
+body.reduced-motion .lith-portrait img,body.reduced-motion .lith-panel{transition:none}
 .lith-advice{display:flex;gap:12px;align-items:stretch;margin:12px 0}
 .lith-advice .lith-large{width:96px}
-.lith-advice .aura-recommendation{flex:1;margin:0;display:flex;align-items:center}
+.lith-advice .lith-recommendation{flex:1;margin:0;display:flex;align-items:center}
 .story-body{display:flex;gap:16px;align-items:flex-start}
 .story-body .lith-large{width:128px;margin-top:4px}
 .story-body #storyLines{flex:1;min-width:0}
@@ -47,10 +47,10 @@ body.reduced-motion .lith-portrait img,body.reduced-motion .aura-panel{transitio
 .lith-results .lith-large{width:104px}
 .lith-results .muted{margin:0}
 /* Botón de habilidad: nombre fijo y estado en segunda línea. */
-#auraButtonText{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
-#auraButtonText strong{font-size:11px;letter-spacing:.3px}
-#auraButtonText small{font-size:9px;color:var(--muted);letter-spacing:.5px}
-#auto[aria-pressed="true"] #auraButtonText small,#auto:not(:disabled) #auraButtonText small{color:#9de7ff}
+#lithButtonText{display:inline-flex!important;flex-direction:column;align-items:flex-start;line-height:1.15;text-align:left}
+#lithButtonText strong{font-size:11px;letter-spacing:.3px}
+#lithButtonText small{font-size:9px;color:var(--muted);letter-spacing:.5px}
+#auto[aria-pressed="true"] #lithButtonText small,#auto:not(:disabled) #lithButtonText small{color:#9de7ff}
 .mission-hud{position:absolute;left:16px;top:calc(var(--hud-bottom,90px) + 10px);z-index:2;width:335px;max-width:calc(100% - 32px);padding:10px 13px;border:1px solid #39516d;border-left:3px solid var(--energy);border-radius:8px;background:rgba(10,19,31,.94);pointer-events:none}
 .mission-hud>div{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .mission-hud strong{font:700 12px var(--display);letter-spacing:1px}
@@ -58,29 +58,29 @@ body.reduced-motion .lith-portrait img,body.reduced-motion .aura-panel{transitio
 .mission-hud p{font-size:12px;line-height:1.35;margin:6px 0}
 .mission-hud progress{height:4px;display:block}
 .mission-hud small{display:block;font-size:10px;line-height:1.4;margin-top:5px;color:#c4d7e8}
-.aura-panel{position:absolute;bottom:138px;left:16px;width:335px;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center;z-index:3;pointer-events:none;min-height:54px;padding:8px 10px;background:rgba(9,19,31,.88);border:1px solid #2e5168;border-radius:8px}
-.aura-avatar{width:36px;height:36px;flex-shrink:0;position:relative;border:1px solid #78e0ff;background:linear-gradient(145deg,#23465b,#122535);clip-path:polygon(20% 0,80% 0,100% 30%,90% 85%,50% 100%,10% 85%,0 30%)}
-.aura-avatar:before{content:"";position:absolute;inset:4px;border:1px solid #46c7ff;opacity:.45}
-.aura-avatar i{position:absolute;top:13px;width:7px;height:3px;background:#b4f3ff;box-shadow:0 0 7px #46c7ff}
-.aura-avatar i:first-child{left:8px}.aura-avatar i:nth-child(2){right:8px}
-.aura-avatar b{position:absolute;width:10px;height:2px;left:13px;top:25px;background:#65bbd2}
-.aura-message{min-width:0}
-.aura-message>strong{display:block;font:700 11px var(--display);color:#9de7ff;letter-spacing:1px}
-.aura-message small{font:9px "Segoe UI";color:#9eb4c5;letter-spacing:.5px;margin-left:6px}
-.aura-message p{margin:3px 0 0;font-size:12px;line-height:1.3}
-.aura-message p:empty{display:none}
-[data-state="speaking"] .aura-avatar b{animation:aura-talk .55s infinite alternate}
-[data-state="alert"] .aura-avatar{border-color:var(--accent);filter:drop-shadow(0 0 5px #ffad5260)}
-[data-state="controlling"] .aura-avatar{background:#20526e;filter:drop-shadow(0 0 5px #46c7ff90)}
-[data-state="charging"] .aura-avatar{opacity:.65}
-@keyframes aura-talk{from{transform:scaleX(.4)}to{transform:scaleX(1.2)}}
+.lith-panel{position:absolute;bottom:138px;left:16px;width:335px;max-width:calc(100% - 32px);display:flex;gap:10px;align-items:center;z-index:3;pointer-events:none;min-height:54px;padding:8px 10px;background:rgba(9,19,31,.88);border:1px solid #2e5168;border-radius:8px}
+.lith-avatar{width:36px;height:36px;flex-shrink:0;position:relative;border:1px solid #78e0ff;background:linear-gradient(145deg,#23465b,#122535);clip-path:polygon(20% 0,80% 0,100% 30%,90% 85%,50% 100%,10% 85%,0 30%)}
+.lith-avatar:before{content:"";position:absolute;inset:4px;border:1px solid #46c7ff;opacity:.45}
+.lith-avatar i{position:absolute;top:13px;width:7px;height:3px;background:#b4f3ff;box-shadow:0 0 7px #46c7ff}
+.lith-avatar i:first-child{left:8px}.lith-avatar i:nth-child(2){right:8px}
+.lith-avatar b{position:absolute;width:10px;height:2px;left:13px;top:25px;background:#65bbd2}
+.lith-message{min-width:0}
+.lith-message>strong{display:block;font:700 11px var(--display);color:#9de7ff;letter-spacing:1px}
+.lith-message small{font:9px "Segoe UI";color:#9eb4c5;letter-spacing:.5px;margin-left:6px}
+.lith-message p{margin:3px 0 0;font-size:12px;line-height:1.3}
+.lith-message p:empty{display:none}
+[data-state="speaking"] .lith-avatar b{animation:lith-speak .55s infinite alternate}
+[data-state="alert"] .lith-avatar{border-color:var(--accent);filter:drop-shadow(0 0 5px #ffad5260)}
+[data-state="controlling"] .lith-avatar{background:#20526e;filter:drop-shadow(0 0 5px #46c7ff90)}
+[data-state="charging"] .lith-avatar{opacity:.65}
+@keyframes lith-speak{from{transform:scaleX(.4)}to{transform:scaleX(1.2)}}
 .aim-panel{width:290px}
 .aim-panel .segmented{gap:4px}
 .aim-panel .segmented button{font-size:11px;padding:7px 8px}
 #auto{flex:1;min-width:0}#manual{flex:0 0 auto}
-#auraCharge{display:block;height:4px;margin-top:7px}
+#lithCharge{display:block;height:4px;margin-top:7px}
 #shopPreview{width:100%;max-width:300px;height:130px;border:1px solid var(--line);border-radius:10px}
-.aura-recommendation{padding:9px 11px;border-left:2px solid var(--energy);background:#102232;color:#b8dbed;font-size:12px;line-height:1.5}
+.lith-recommendation{padding:9px 11px;border-left:2px solid var(--energy);background:#102232;color:#b8dbed;font-size:12px;line-height:1.5}
 .chapter-list{display:grid;gap:10px}
 .chapter-list button{justify-content:start;text-align:left;padding:13px;white-space:normal}
 .chapter-list strong,.chapter-list small{display:block}
@@ -96,7 +96,7 @@ body[data-screen="chapterEnd"] .results-screen{inset:0}
 #nextChapter{width:100%;margin-top:12px}
 #resultMenu{margin-top:8px}
 #bossHud{left:auto;right:16px;transform:none;top:calc(var(--hud-bottom,90px) + 10px);width:270px}
-body.reduced-motion .aura-avatar b{animation:none}
+body.reduced-motion .lith-avatar b{animation:none}
 @media(max-width:700px){
  .menu-screen{justify-content:flex-start;padding-top:10px}
  .launch-card{margin-top:0;padding:18px}
@@ -106,10 +106,10 @@ body.reduced-motion .aura-avatar b{animation:none}
  .mission-hud p{font-size:11px;margin:3px 0}
  .mission-hud strong{font-size:11px}
  .mission-hud small{font-size:9px;margin-top:3px}
- .aura-panel{left:10px;bottom:140px;width:calc(100% - 20px);max-width:none;min-height:42px;padding:5px 8px;gap:7px}
- .aura-avatar{width:30px;height:32px}.aura-avatar i:first-child{left:6px}.aura-avatar i:nth-child(2){right:6px}.aura-avatar b{left:10px}.lith-combat{width:36px;height:36px}
- .aura-message p{font-size:10px;line-height:1.25;margin-top:2px}
- .aura-message>strong{font-size:10px}.aura-message small{font-size:8px}
+ .lith-panel{left:10px;bottom:140px;width:calc(100% - 20px);max-width:none;min-height:42px;padding:5px 8px;gap:7px}
+ .lith-avatar{width:30px;height:32px}.lith-avatar i:first-child{left:6px}.lith-avatar i:nth-child(2){right:6px}.lith-avatar b{left:10px}.lith-combat{width:36px;height:36px}
+ .lith-message p{font-size:10px;line-height:1.25;margin-top:2px}
+ .lith-message>strong{font-size:10px}.lith-message small{font-size:8px}
  .aim-panel{width:185px}
  .aim-panel .segmented button{padding:5px;min-height:42px}
  #manual{display:none}
@@ -117,7 +117,7 @@ body.reduced-motion .aura-avatar b{animation:none}
  .touch-manual .aim-panel{width:185px;bottom:0;left:0;right:auto}
  .touch-manual .priority-label{display:none}
  .touch-manual .combat-controls{min-height:50px}
- .touch-manual .aura-panel{bottom:134px}
+ .touch-manual .lith-panel{bottom:134px}
  .touch-manual .joystick{bottom:88px;width:82px;height:82px;left:20px}
  .touch-manual .joystick #stick{width:34px;height:34px;margin:-17px}
  .left-handed.touch-manual .joystick{left:auto;right:20px}
@@ -136,7 +136,7 @@ body.reduced-motion .aura-avatar b{animation:none}
  .pulse-button{min-width:115px;gap:5px}
  .pulse-icon{display:none}
  .mission-hud strong{font-size:10px}.mission-hud small{font-size:8px}
- .aura-message small{display:none}
+ .lith-message small{display:none}
 }
 @media(max-height:600px) and (min-width:600px){
  .menu-screen{align-items:start}.launch-card{margin-top:0}
@@ -144,32 +144,32 @@ body.reduced-motion .aura-avatar b{animation:none}
  .mission-hud>div{display:block}.mission-hud span{font-size:9px;display:block}
  .mission-hud strong{font-size:10px}.mission-hud p{font-size:10px;line-height:1.3;margin:4px 0}
  .mission-hud small{font-size:9px}
- .aura-panel{left:12px;bottom:100px;width:210px;padding:4px 6px;min-height:40px;gap:7px}.aura-message p{line-height:1.2}
- .lith-combat{width:34px;height:34px;border-radius:7px}.aura-message p{font-size:10px}.aura-message small{display:none}
+ .lith-panel{left:12px;bottom:100px;width:210px;padding:4px 6px;min-height:40px;gap:7px}.lith-message p{line-height:1.2}
+ .lith-combat{width:34px;height:34px;border-radius:7px}.lith-message p{font-size:10px}.lith-message small{display:none}
  .aim-panel{width:190px}.aim-panel .segmented button{min-height:35px;font-size:10px}
  #manual{display:none}.priority-label{display:none}
  .touch-manual .aim-panel{bottom:0;width:190px}
  .touch-manual .joystick{bottom:75px;left:auto;right:28px;width:70px;height:70px}
  .left-handed.touch-manual .joystick{right:auto;left:28px}
- .aura-panel{pointer-events:none}
+ .lith-panel{pointer-events:none}
  #bossHud{top:calc(var(--hud-bottom,60px) + 5px);right:12px;left:auto;bottom:auto;transform:none;width:180px}
  .combat-center{display:none}
  #shopPreview{height:90px}
 }
-@media(prefers-reduced-motion:reduce){.aura-avatar b{animation:none}}
+@media(prefers-reduced-motion:reduce){.lith-avatar b{animation:none}}
 
 
-/* Espacio compartido en vertical: AURA junto al joystick, sin cubrirlo. */
+/* Espacio compartido en vertical: LITH junto al joystick, sin cubrirlo. */
 @media(max-width:700px) and (orientation:portrait){
  .hud-center{gap:9px;padding:5px 8px;min-width:0}
  .hud-economy{padding:5px 7px}
  .hud-right{gap:5px}
  .stat>span{font-size:8px;letter-spacing:.5px;gap:3px}
  .hud-center .stat>strong,.hud-economy .stat>strong{font-size:20px}
- .touch-manual .aura-panel{left:116px;bottom:92px;width:calc(100% - 126px);min-height:70px;align-items:center}
- .touch-manual .aura-face{display:none}
- .touch-manual .aura-message small{display:none}
- .left-handed.touch-manual .aura-panel{left:10px;right:116px;width:auto}
+ .touch-manual .lith-panel{left:116px;bottom:92px;width:calc(100% - 126px);min-height:70px;align-items:center}
+ .touch-manual .lith-face{display:none}
+ .touch-manual .lith-message small{display:none}
+ .left-handed.touch-manual .lith-panel{left:10px;right:116px;width:auto}
  .touch-manual .joystick #stick{left:50%;top:50%}
 }
 @media(max-width:370px){
@@ -193,7 +193,7 @@ body.reduced-motion .aura-avatar b{animation:none}
 
 
 @media(min-width:701px) and (orientation:portrait){
- .touch-manual .aura-panel{bottom:160px}
+ .touch-manual .lith-panel{bottom:160px}
 }
 
 @media(max-width:700px){

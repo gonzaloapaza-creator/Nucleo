@@ -19,7 +19,7 @@ let base=process.env.NUCLEO_TEST_URL;
     const t=targets.find(x=>x.jammer)||targets.find(x=>x.type==="support")||targets[0];
     if(t&&!e.s.auto)e.input={x:t.x,y:t.y,down:true};
     if(targets.filter(x=>Math.hypot(x.x-450,x.y-330)<210).length>=3||e.projectiles.some(p=>Math.hypot(p.x-450,p.y-330)<120))e.pulse();
-    if(targets.length>=4)e.activateAura();
+    if(targets.length>=4)e.activateLith();
     e.update(1/120);
    }
    return {phase:e.s.phase,hp:e.s.hp,chapter:e.s.chapter,stage:e.s.stage};
@@ -41,10 +41,10 @@ let base=process.env.NUCLEO_TEST_URL;
   await p.locator("#chaptersButton").click();assert.equal(await p.locator("#chapterList button:enabled").count(),1);await shot(p,"02-chapters");await p.locator("#chaptersDialog [data-close]").click();
   await p.locator("#newCampaign").click();await shot(p,"03-story");await p.locator("#storySkip").click();
   assert.equal(await p.evaluate(()=>Nucleo.app.engine.s.auto),false);
-  await p.keyboard.press("a");const active=await p.evaluate(()=>Nucleo.app.engine.s.aura.remaining);assert(active>0&&active<=8);await p.keyboard.press("a");assert(await p.evaluate(()=>Nucleo.app.engine.s.aura.remaining)<=active);
+  await p.keyboard.press("a");const active=await p.evaluate(()=>Nucleo.app.engine.s.lith.remaining);assert(active>0&&active<=8);await p.keyboard.press("a");assert(await p.evaluate(()=>Nucleo.app.engine.s.lith.remaining)<=active);
   await p.locator("#pause").click();const freeze=await p.evaluate(()=>JSON.stringify(Nucleo.app.engine.s));await p.waitForTimeout(130);assert.equal(await p.evaluate(()=>JSON.stringify(Nucleo.app.engine.s)),freeze);await shot(p,"04-pause");await p.locator("#resume").click();
   await p.evaluate(()=>{const e=Nucleo.app.engine;for(let i=0;i<8*120;i++)e.update(1/120);});assert.equal(await p.evaluate(()=>Nucleo.app.engine.s.auto),false);
-  log("AURA temporal, rechazo de reactivación, pausa real, vuelta a manual y voz ausente");
+  log("LITH temporal, rechazo de reactivación, pausa real, vuelta a manual y voz ausente");
   let screenshotCombat=false;
   for(let chapter=1;chapter<=5;chapter++){
    for(let stage=1;stage<=3;stage++){
@@ -87,11 +87,11 @@ let base=process.env.NUCLEO_TEST_URL;
   for(const [width,height] of [[390,844],[844,390],[360,640],[640,360],[768,1024],[320,568]]){
    const c=await browser.newContext({viewport:{width,height},hasTouch:true,isMobile:true});const p=await c.newPage();attach(p);await p.goto(base);await shot(p,"menu-"+width+"x"+height);
    await p.locator("#newCampaign").click();await p.locator("#storySkip").click();await p.waitForTimeout(120);
-   const boxes=await p.evaluate(()=>["missionHud","combatControls","joystick","auraPanel","pulse","auto"].map(id=>{const e=document.getElementById(id),b=e.getBoundingClientRect();return{id,hidden:e.hidden,x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height};}));
+   const boxes=await p.evaluate(()=>["missionHud","combatControls","joystick","lithPanel","pulse","auto"].map(id=>{const e=document.getElementById(id),b=e.getBoundingClientRect();return{id,hidden:e.hidden,x:b.x,y:b.y,right:b.right,bottom:b.bottom,w:b.width,h:b.height};}));
    for(const b of boxes)if(!b.hidden){assert(b.x>=-1&&b.y>=-1&&b.right<=width+1&&b.bottom<=height+1,JSON.stringify({width,height,b}));}
-   const joyBox=boxes.find(b=>b.id==="joystick"),auraBox=boxes.find(b=>b.id==="auraPanel");
-   assert(!(joyBox.x<auraBox.right&&joyBox.right>auraBox.x&&joyBox.y<auraBox.bottom&&joyBox.bottom>auraBox.y),"AURA no debe superponerse al joystick");
-   const autoBox=boxes.find(b=>b.id==="auto");assert(!(joyBox.x<autoBox.right&&joyBox.right>autoBox.x&&joyBox.y<autoBox.bottom&&joyBox.bottom>autoBox.y),"El botón AURA no debe quedar bajo el joystick");
+   const joyBox=boxes.find(b=>b.id==="joystick"),lithBox=boxes.find(b=>b.id==="lithPanel");
+   assert(!(joyBox.x<lithBox.right&&joyBox.right>lithBox.x&&joyBox.y<lithBox.bottom&&joyBox.bottom>lithBox.y),"LITH no debe superponerse al joystick");
+   const autoBox=boxes.find(b=>b.id==="auto");assert(!(joyBox.x<autoBox.right&&joyBox.right>autoBox.x&&joyBox.y<autoBox.bottom&&joyBox.bottom>autoBox.y),"El botón LITH no debe quedar bajo el joystick");
    const pulseBox=boxes.find(b=>b.id==="pulse");assert(!(joyBox.x<pulseBox.right&&joyBox.right>pulseBox.x&&joyBox.y<pulseBox.bottom&&joyBox.bottom>pulseBox.y),"El pulso no debe quedar bajo el joystick");
    assert(await p.locator("#joystick").isVisible());await shot(p,"combat-"+width+"x"+height);
    const joy=await p.locator("#joystick").boundingBox(),pulse=await p.locator("#pulse").boundingBox(),touch=await c.newCDPSession(p);

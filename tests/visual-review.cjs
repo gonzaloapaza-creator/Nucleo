@@ -10,14 +10,14 @@ const variants=[...sizes.map(([w,h])=>[w,h,1]),[1366,680,1],...sizes.map(([w,h])
 async function geometry(page) {
  return page.evaluate(()=>{
   const r=Nucleo.app.renderer,c=r.screen(450,330),radius=(r.playfield.right-r.playfield.left)/2;
-  const selectors=['#missionHud','#bossHud','#auraPanel','#joystick','.aim-panel','#shieldStatus','#pulse','#toast','#waveBanner'];
+  const selectors=['#missionHud','#bossHud','#lithPanel','#joystick','.aim-panel','#shieldStatus','#pulse','#toast','#waveBanner'];
   const overlap=selectors.filter(selector=>{
    const el=document.querySelector(selector),style=getComputedStyle(el);
    if(!el.getClientRects().length||style.visibility==='hidden'||style.opacity==='0')return false;
    const b=el.getBoundingClientRect();
    return Math.hypot(Math.max(b.left-c.x,0,c.x-b.right),Math.max(b.top-c.y,0,c.y-b.bottom))<radius-1;
   });
-  const panels=['#missionHud','#bossHud','#auraPanel','#joystick','.aim-panel','#pulse','#toast'];
+  const panels=['#missionHud','#bossHud','#lithPanel','#joystick','.aim-panel','#pulse','#toast'];
   const visible=panels.map(selector=>({selector,el:document.querySelector(selector)})).filter(({el})=>el.getClientRects().length&&getComputedStyle(el).visibility!=='hidden'&&getComputedStyle(el).opacity!=='0');
   const panelOverlap=[];
   const panelClipped=visible.filter(({el})=>{const b=el.getBoundingClientRect();return b.left< -1||b.top< -1||b.right>innerWidth+1||b.bottom>innerHeight+1;}).map(({selector})=>selector);
@@ -76,7 +76,7 @@ function checkGeometry(g,tag){
    }
    await p.locator('#newCampaign').click();await p.locator('#storyGo').click();
    await p.evaluate(()=>{
-    const {engine:e,aura}=Nucleo.app;
+    const {engine:e,companion}=Nucleo.app;
     // Congela solo la simulación: el HUD debe conservar todos sus estados de combate.
     e.reviewUpdate=e.update;e.update=()=>{};
     e.queue=[];e.spawns=[];e.enemies=[];e.s.chapter=2;e.s.wave=4;e.s.hp=100;
@@ -88,7 +88,7 @@ function checkGeometry(g,tag){
     // Notificación real junto a LITH: también debe respetar las zonas del campo.
     e.emit('pulse',{hits:4,blocked:2,radius:Nucleo.PULSE_RADIUS});
     const rng=e.rng;for(let i=0;i<8;i++){e.rng=()=>i/8;e.telegraph(['scout','fast','tank','shooter','splitter','support','fragment','boss'][i]);}e.rng=rng;
-    aura.clear();aura.event('firstEnemy',{type:'shooter'},e.s);
+    companion.clear();companion.event('firstEnemy',{type:'shooter'},e.s);
    });
    await p.waitForTimeout(150);
    // Mantiene fase combat: paused oculta el jefe y deshabilita habilidades en el HUD.
@@ -106,12 +106,12 @@ function checkGeometry(g,tag){
      if(left){
       report.push({tag,hand:'left',...g});await shot('combat-left');
       if(physicalWidth<900){
-       await p.evaluate(()=>Nucleo.app.engine.activateAura());await p.waitForTimeout(120);
+       await p.evaluate(()=>Nucleo.app.engine.activateLith());await p.waitForTimeout(120);
        assert(await p.evaluate(()=>Nucleo.app.engine.s.auto));
        const assisted=await geometry(p);checkGeometry(assisted,`${tag} zurdo con LITH activa`);
        report.at(-1).assisted=assisted;await shot('combat-left-assist');
        assert(await p.locator('#priority').isVisible());
-       await p.evaluate(()=>{const {engine:e,aura}=Nucleo.app;e.cancelAura();e.s.aura.charge=100;e.s.aura.state='ready';aura.clear();aura.event('firstEnemy',{type:'shooter'},e.s);});
+       await p.evaluate(()=>{const {engine:e,companion}=Nucleo.app;e.cancelLith();e.s.lith.charge=100;e.s.lith.state='ready';companion.clear();companion.event('firstEnemy',{type:'shooter'},e.s);});
       }
      }
     }

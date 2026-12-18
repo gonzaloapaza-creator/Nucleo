@@ -11,7 +11,7 @@
       name="description"
       content="NÚCLEO: defensa del último reactor. Resiste oleadas de máquinas, mejora tu torreta y protege el núcleo."
     />
-    <title>NÚCLEO · Defensa del reactor</title>
+    <title>NÚCLEO · Última luz</title>
     <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="assets/icon-192.png" />
     <link rel="manifest" href="manifest.webmanifest" />
@@ -26,7 +26,7 @@
     <script defer src="js/renderer.js"></script>
     <script defer src="js/platform.js"></script>
     <script defer src="js/presentation.js"></script>
-    <script defer src="js/aura.js"></script>
+    <script defer src="js/lith-companion.js"></script>
     <script defer src="js/lith.js"></script>
     <script defer src="js/app.js"></script>
   </head>
@@ -43,7 +43,7 @@
           id="brand"
           aria-label="Núcleo: abrir pausa o inicio"
           ><span class="brand-mark" data-icon="core" aria-hidden="true"></span
-          ><span class="brand-text">NÚCLEO<small>DEFENSA DEL REACTOR</small></span></a
+          ><span class="brand-text">NÚCLEO<small>ÚLTIMA LUZ</small></span></a
         >
         <div class="top-actions">
           <button
@@ -182,12 +182,12 @@
         <p id="missionObjective"></p><progress id="missionProgress" max="100" value="0" aria-label="Progreso del objetivo"></progress>
         <small id="missionDetail"></small>
       </div>
-      <aside id="auraPanel" class="aura-panel" data-state="idle" hidden aria-label="Compañera LITH">
-        <div class="aura-face" aria-hidden="true">
+      <aside id="lithPanel" class="lith-panel" data-state="idle" hidden aria-label="Compañera LITH">
+        <div class="lith-face" aria-hidden="true">
           <div id="lithCombat" class="lith-combat"></div>
-          <div class="aura-avatar"><i></i><i></i><b></b></div>
+          <div class="lith-avatar"><i></i><i></i><b></b></div>
         </div>
-        <div class="aura-message"><strong>LITH <small id="auraActivity">EN ESPERA</small></strong><p id="auraSubtitle" role="status" aria-live="polite"></p></div>
+        <div class="lith-message"><strong>LITH <small id="lithActivity">EN ESPERA</small></strong><p id="lithSubtitle" role="status" aria-live="polite"></p></div>
       </aside>
       <div id="bossHud" class="boss-hud" hidden>
         <div>
@@ -211,7 +211,7 @@
         <div class="aim-panel hud-panel">
           <div class="segmented">
             <button id="auto" aria-pressed="false" title="Asistencia LITH · A">
-              <span data-icon="target"></span><span id="auraButtonText"><strong>Asistencia LITH</strong><small id="auraButtonState">LISTA · A</small></span></button
+              <span data-icon="target"></span><span id="lithButtonText"><strong>Asistencia LITH</strong><small id="lithButtonState">LISTA · A</small></span></button
             ><button id="manual" aria-pressed="true" title="Retomar el control manual">
               <span data-icon="hand"></span>Manual
             </button>
@@ -223,7 +223,7 @@
               <option value="weak">Débil</option>
             </select></label
           >
-          <progress id="auraCharge" max="100" value="100" aria-label="Carga de Asistencia LITH"></progress>
+          <progress id="lithCharge" max="100" value="100" aria-label="Carga de Asistencia LITH"></progress>
         </div>
         <div class="combat-center">
           <span id="relics" class="relic-summary"></span
@@ -293,7 +293,7 @@
           <canvas id="shopPreview" width="300" height="160" aria-label="Vista del nodo con las mejoras instaladas"></canvas>
           <div class="lith-advice">
             <div id="lithShop" class="lith-large" aria-hidden="true"></div>
-            <p id="auraRecommendation" class="aura-recommendation"></p>
+            <p id="lithRecommendation" class="lith-recommendation"></p>
           </div>
           <div class="shop-wallet">
             <span data-icon="credits"></span>
@@ -388,7 +388,7 @@
             ><input id="ambientVolume" type="range" min="0" max="100" /></label
           >
           <label class="range"><span>Voz de LITH <output id="voiceValue"></output></span><input id="voiceVolume" type="range" min="0" max="100" /></label>
-          <label class="toggle"><span>Voz hablada de LITH<small>Voz española local si el navegador dispone de ella; subtítulos siempre disponibles</small></span><input id="auraVoice" type="checkbox" /></label>
+          <label class="toggle"><span>Voz hablada de LITH<small>Voz española local si el navegador dispone de ella; subtítulos siempre disponibles</small></span><input id="lithVoice" type="checkbox" /></label>
           <label>Consejos de LITH<select id="advice"><option value="normal">Frecuencia normal</option><option value="minimal">Solo información esencial</option></select></label>
           <h3 class="settings-section">Gráficos</h3>
           <label

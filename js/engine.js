@@ -24,7 +24,7 @@
         replay: false,
         assisted: !!auto,
         permanentAssist: !!auto,
-        aura: { charge: 100, remaining: 0, state: "ready", warned: false },
+        lith: { charge: 100, remaining: 0, state: "ready", warned: false },
         priority,
         wave: 0,
         coins: 0,
@@ -54,52 +54,52 @@
     setAssisted(enabled) {
       this.s.permanentAssist = !!enabled;
       if (enabled) this.s.assisted = true;
-      this.s.auto = !!enabled || this.s.aura.remaining > 0;
+      this.s.auto = !!enabled || this.s.lith.remaining > 0;
       this.input.down = false;
     }
-    activateAura() {
-      const s = this.s, a = s.aura;
-      if (s.phase !== "combat" || s.permanentAssist || a.remaining > 0 || a.charge < N.AURA.capacity - 0.00001) return false;
+    activateLith() {
+      const s = this.s, a = s.lith;
+      if (s.phase !== "combat" || s.permanentAssist || a.remaining > 0 || a.charge < N.LITH.capacity - 0.00001) return false;
       a.charge = 0;
-      a.remaining = N.AURA.duration;
+      a.remaining = N.LITH.duration;
       a.state = "active";
       a.warned = false;
       s.auto = true;
       this.input.down = false;
-      this.emit("auraActive");
+      this.emit("lithActive");
       return true;
     }
-    cancelAura() {
-      const a = this.s.aura;
+    cancelLith() {
+      const a = this.s.lith;
       if (!a.remaining) return false;
       a.remaining = 0;
       a.state = "charging";
       this.s.auto = !!this.s.permanentAssist;
       this.input.down = false;
-      this.emit("auraEnd");
+      this.emit("lithEnd");
       return true;
     }
-    updateAura(dt) {
-      const s = this.s, a = s.aura;
+    updateLith(dt) {
+      const s = this.s, a = s.lith;
       if (s.permanentAssist) { s.auto = true; return; }
       if (a.remaining > 0) {
         a.remaining = Math.max(0, a.remaining - dt);
-        if (a.remaining <= N.AURA.warning && !a.warned) { a.warned = true; this.emit("auraWarning"); }
-        if (a.remaining <= 0.000001) this.cancelAuraEnd();
+        if (a.remaining <= N.LITH.warning && !a.warned) { a.warned = true; this.emit("lithWarning"); }
+        if (a.remaining <= 0.000001) this.cancelLithEnd();
       } else {
-        a.charge = Math.min(N.AURA.capacity, a.charge + dt * N.AURA.capacity / N.AURA.recharge);
-        if (a.charge >= N.AURA.capacity - 0.000001 && a.state !== "ready") {
-          a.charge = N.AURA.capacity; a.state = "ready"; this.emit("auraReady");
+        a.charge = Math.min(N.LITH.capacity, a.charge + dt * N.LITH.capacity / N.LITH.recharge);
+        if (a.charge >= N.LITH.capacity - 0.000001 && a.state !== "ready") {
+          a.charge = N.LITH.capacity; a.state = "ready"; this.emit("lithReady");
         }
         s.auto = false;
       }
     }
-    cancelAuraEnd() {
-      this.s.aura.remaining = 0;
-      this.s.aura.state = "charging";
+    cancelLithEnd() {
+      this.s.lith.remaining = 0;
+      this.s.lith.state = "charging";
       this.s.auto = !!this.s.permanentAssist;
       this.input.down = false;
-      this.emit("auraEnd");
+      this.emit("lithEnd");
     }
     captureCheckpoint() {
       this.checkpoint = { version: 5, state: JSON.parse(JSON.stringify(this.s)) };
@@ -177,10 +177,13 @@
       this.clear();
       this.s = JSON.parse(JSON.stringify(data.state));
       this.s.playlist ||= "survival";
-      this.s.aura ||= { charge: 100, remaining: 0, state: "ready", warned: false };
+      // Estados guardados antes del renombrado aura -> lith (storage.js ya los traduce al leer).
+      if (!this.s.lith && this.s.aura) this.s.lith = this.s.aura;
+      delete this.s.aura;
+      this.s.lith ||= { charge: 100, remaining: 0, state: "ready", warned: false };
       this.s.assisted = !!this.s.assisted;
       this.s.permanentAssist = !!this.s.permanentAssist;
-      this.s.auto = this.s.permanentAssist || this.s.aura.remaining > 0;
+      this.s.auto = this.s.permanentAssist || this.s.lith.remaining > 0;
       const start = this.s.playlist === "campaign" && this.s.stage === 0;
       this.s.phase = data.state.phase === "chapterEnd" ? "chapterEnd" : start ? "menu" : "shop";
       if (!Number.isFinite(this.s.angle)) this.s.angle = -Math.PI / 2;
@@ -575,7 +578,7 @@
       const s = this.s;
       if (s.phase !== "combat" || (typeof document !== "undefined" && document.hidden)) return;
       if (!Number.isFinite(dt) || dt <= 0) return;
-      this.updateAura(dt);
+      this.updateLith(dt);
       if (!s.auto) s.angle = Math.atan2(this.input.y - W.cy, this.input.x - W.cx);
       this.updateMission(dt);
       s.elapsed += dt;

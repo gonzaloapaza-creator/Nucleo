@@ -34,7 +34,7 @@ const engine = files["js/engine.js"];
 const emitted = {};
 for (const m of engine.matchAll(/emit\(\s*(?:([a-zA-Z]+)\s*\?\s*)?"([a-zA-Z]+)"(?:\s*:\s*"([a-zA-Z]+)")?/g)) for (const k of [m[2], m[3]].filter(Boolean)) (emitted[k] ||= []).push(lineOf(engine, m.index));
 const consumers = {
-  "app.js": files["js/app.js"], "renderer.js": files["js/renderer.js"], "aura.js+campaign.js (diálogo)": files["js/campaign.js"], "lith.js (gesto)": files["js/lith.js"],
+  "app.js": files["js/app.js"], "renderer.js": files["js/renderer.js"], "lith-companion.js+campaign.js (diálogo)": files["js/campaign.js"], "lith.js (gesto)": files["js/lith.js"],
 };
 const consumed = (src, ev) => new RegExp(`(type\\s*===\\s*"${ev}"|"${ev}"\\s*[,\\]]|\\b${ev}\\s*:)`).test(src);
 md += "## Eventos emitidos por el motor y quién los consume\n\n" + table(["Evento", "Líneas en engine.js", ...Object.keys(consumers)],

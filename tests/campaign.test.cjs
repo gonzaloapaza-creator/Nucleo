@@ -1,4 +1,4 @@
-﻿/* Campaña y AURA: pruebas deterministas sin DOM ni red. */
+﻿/* Campaña y LITH: pruebas deterministas sin DOM ni red. */
 const fs=require("node:fs"),vm=require("node:vm"),path=require("node:path"),assert=require("node:assert/strict");
 const root=path.resolve(__dirname,"..");
 function load(){
@@ -29,21 +29,21 @@ function play(e,dt=1/120){
   const target=alive.find(x=>x.jammer)||alive.find(x=>x.type==="support")||alive[0];
   if(target&&!e.s.auto){e.input.x=target.x;e.input.y=target.y;e.input.down=true;}
   if(alive.filter(x=>Math.hypot(x.x-450,x.y-330)<210).length>=3||e.projectiles.some(p=>Math.hypot(p.x-450,p.y-330)<120))e.pulse();
-  if(alive.length>=4)e.activateAura();
+  if(alive.length>=4)e.activateLith();
   e.update(dt);shots++;
  }
  assert(safety<120*300,"La misión se bloqueó");
  return {chapter:e.s.chapter,phase:e.s.phase,hp:e.s.hp,aux:e.s.mission.auxHp,elapsed:e.s.elapsed,kills:e.s.kills,shots:e.s.shots,coins:e.s.coins};
 }
-test("Manual por defecto y AURA: carga completa, 8 s, sin acumulación y retorno limpio",()=>{
- const {N}=load(),e=make(N);e.start();assert.equal(e.s.auto,false);assert(e.activateAura());assert(!e.activateAura());
- step(e,3);const rem=e.s.aura.remaining;assert(!e.activateAura());assert.equal(e.s.aura.remaining,rem);step(e,5);
- assert.equal(e.s.aura.state,"charging");assert.equal(e.s.aura.remaining,0);assert.equal(e.s.auto,false);assert.equal(e.input.down,false);assert(!e.activateAura());
+test("Manual por defecto y LITH: carga completa, 8 s, sin acumulación y retorno limpio",()=>{
+ const {N}=load(),e=make(N);e.start();assert.equal(e.s.auto,false);assert(e.activateLith());assert(!e.activateLith());
+ step(e,3);const rem=e.s.lith.remaining;assert(!e.activateLith());assert.equal(e.s.lith.remaining,rem);step(e,5);
+ assert.equal(e.s.lith.state,"charging");assert.equal(e.s.lith.remaining,0);assert.equal(e.s.auto,false);assert.equal(e.input.down,false);assert(!e.activateLith());
 });
-test("AURA no avanza en pausa, taller ni pestaña oculta; recarga en 35 s activos",()=>{
- const {N,document}=load(),e=make(N);e.start();e.s.aura.charge=0;e.s.aura.state="charging";e.pause();step(e,10);assert.equal(e.s.aura.charge,0);e.resume();document.hidden=true;step(e,10);assert.equal(e.s.aura.charge,0);document.hidden=false;
- e.s.phase="shop";step(e,10);assert.equal(e.s.aura.charge,0);
- e.s.phase="combat";e.queue=[];e.spawns=[];e.finishWave=()=>{};step(e,35);assert.equal(e.s.aura.charge,100);assert.equal(e.s.aura.state,"ready");
+test("LITH no avanza en pausa, taller ni pestaña oculta; recarga en 35 s activos",()=>{
+ const {N,document}=load(),e=make(N);e.start();e.s.lith.charge=0;e.s.lith.state="charging";e.pause();step(e,10);assert.equal(e.s.lith.charge,0);e.resume();document.hidden=true;step(e,10);assert.equal(e.s.lith.charge,0);document.hidden=false;
+ e.s.phase="shop";step(e,10);assert.equal(e.s.lith.charge,0);
+ e.s.phase="combat";e.queue=[];e.spawns=[];e.finishWave=()=>{};step(e,35);assert.equal(e.s.lith.charge,100);assert.equal(e.s.lith.state,"ready");
 });
 test("Interferencia bloquea la señal por tiempo de simulación y vuelve al eliminarla",()=>{
  const {N}=load(),e=make(N);e.startCampaign(3,true);e.queue=[];e.spawns=[];e.enemies=[e.makeEnemy("support",700,330)];
@@ -97,8 +97,8 @@ test("Campaña completa normal por combate manual simulado: cinco capítulos sin
  assert.equal(N.storage.progress().unlocked,5);assert(N.storage.progress().finished);
  console.log("  Recorrido Normal:",JSON.stringify(rows));
 });
-test("Objetivo y AURA consistentes a 30, 60 y 144 pasos por segundo",()=>{
- const results=[30,60,144].map(fps=>{const {N}=load(),e=make(N);e.startCampaign(3,true);e.queue=[];e.spawns=[];e.enemies=[];e.finishWave=()=>{};e.telegraph=()=>{};e.activateAura();step(e,12,1/fps);return [e.s.mission.progress,e.s.aura.charge];});
+test("Objetivo y LITH consistentes a 30, 60 y 144 pasos por segundo",()=>{
+ const results=[30,60,144].map(fps=>{const {N}=load(),e=make(N);e.startCampaign(3,true);e.queue=[];e.spawns=[];e.enemies=[];e.finishWave=()=>{};e.telegraph=()=>{};e.activateLith();step(e,12,1/fps);return [e.s.mission.progress,e.s.lith.charge];});
  for(const r of results)assert(Math.abs(r[0]-results[0][0])<.01&&Math.abs(r[1]-results[0][1])<.2,JSON.stringify(results));
 });
 test("Cada capítulo permite derrota y su repetición se puede resolver con equipo prefijado",()=>{
@@ -111,12 +111,12 @@ test("Cada capítulo permite derrota y su repetición se puede resolver con equi
 test("Recompensas y resultados son idempotentes; un arma asistida respeta el alcance",()=>{
  const {N}=load(),e=make(N);e.startCampaign();play(e);const coins=e.s.coins;N.storage.completeChapter(e.s);N.storage.finish(e.s);const length=N.storage.history().length;
  e.finishWave();N.storage.completeChapter(e.s);N.storage.finish(e.s);assert.equal(e.s.coins,coins);assert.equal(N.storage.history().length,length);
- const s=make(N);s.start();s.activateAura();s.enemies=[s.makeEnemy("tank",1000,330)];const hp=s.enemies[0].hp;s.fire();assert.equal(s.enemies[0].hp,hp);
+ const s=make(N);s.start();s.activateLith();s.enemies=[s.makeEnemy("tank",1000,330)];const hp=s.enemies[0].hp;s.fire();assert.equal(s.enemies[0].hp,hp);
 });
 test("El controlador no omite fases: anuncia y dispara durante el blindaje de transición",()=>{
  const {N}=load(),e=make(N),events=[];e.emit=(type,data)=>events.push([type,data]);e.startCampaign(5,true);e.queue=[];e.spawns=[];e.enemies=[e.makeEnemy("boss",650,330)];e.s.levels.damage=50;
  for(let i=0;i<120*20&&!e.s.mission.bossDefeated&&e.s.phase==="combat";i++){e.input={x:650,y:330,down:true};e.update(1/120);}
  assert(e.s.mission.bossDefeated);assert(events.some(x=>x[0]==="bossPhase"&&x[1]===2));assert(events.some(x=>x[0]==="bossPhase"&&x[1]===3));assert(events.filter(x=>x[0]==="enemyShot"&&x[1].type==="boss").length>=2);
 });
-console.log(count+" pruebas de campaña/AURA correctas.");
+console.log(count+" pruebas de campaña/LITH correctas.");
 

@@ -98,9 +98,9 @@ class Bot {
         : alive.some((x) => this.goalDist(x) < 60) || proj(60);
       if (use) e.pulse();
     }
-    if (s.aura.state === "ready" && !s.auto && this.p.lith !== "nunca") {
+    if (s.lith.state === "ready" && !s.auto && this.p.lith !== "nunca") {
       const use = this.p.lith === "tactico" ? alive.length >= 4 || alive.some((x) => x.type === "boss") : alive.length >= 1;
-      if (use) e.activateAura();
+      if (use) e.activateLith();
     }
   }
 }

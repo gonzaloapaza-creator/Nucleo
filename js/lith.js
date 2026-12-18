@@ -1,5 +1,5 @@
-/* LITH: mapa único de retratos y presencia visual. Los identificadores internos "aura" se conservan
-   para guardados v5 y motor; aquí solo vive el nombre visible y la imagen. Sin red: rutas relativas. */
+/* LITH: mapa único de retratos y presencia visual. La lógica de la compañera vive en js/lith-companion.js;
+   aquí solo vive el nombre visible y la imagen. Sin red: rutas relativas. */
 (() => {
   const N = window.Nucleo;
   N.LITH_DIR = "assets/LITH/web/";
@@ -18,11 +18,11 @@
     peace: { file: "lith-peace.webp", source: "Chibi cibernética con signo de paz.png", use: "Saludo o despedida informal" },
     laugh: { file: "lith-laugh.webp", source: "LITH riendo con energía futurista.png", use: "Momento distendido fuera de combate" },
   });
-  // Evento del motor → gesto. Prioridades, cola y enfriamientos siguen en AuraCompanion.
+  // Evento del motor → gesto. Prioridades, cola y enfriamientos siguen en LithCompanion.
   N.LITH_EXPRESSIONS = Object.freeze({
     chapterStart: "think", firstEnemy: "talk", dangerousAttack: "command", critical: "alarm", objectiveDanger: "worry",
-    jammerActive: "command", signalRestored: "talk", auraReady: "talk", auraActive: "command", auraWarning: "focus",
-    auraEnd: "peace", linkRecovered: "cheer", heal: "think", chapterEnd: "cheer", over: "alarm",
+    jammerActive: "command", signalRestored: "talk", lithReady: "talk", lithActive: "command", lithWarning: "focus",
+    lithEnd: "peace", linkRecovered: "cheer", heal: "think", chapterEnd: "cheer", over: "alarm",
   });
   N.LITH_ALARM_GAP = 45; // segundos entre dos alarmas rojas; entre medias se usa la preocupación.
   N.lithExpression = (type, data, companion) => {

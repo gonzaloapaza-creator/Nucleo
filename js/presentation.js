@@ -47,7 +47,7 @@
   R.core=function(s,t,dt,engine){core.call(this,s,t,dt,engine);const c=this.ctx;c.save();c.translate(W.cx,W.cy);
     if(s.levels.armor){for(let i=0;i<Math.min(8,s.levels.armor*2);i++){c.save();c.rotate(i*T/8);c.fillStyle=this.metal(0,-9,0,9,"#64798d","#1a2736");c.fillRect(52,-7,10,14);c.strokeStyle="#8fa5b8";c.lineWidth=.8;c.strokeRect(52,-7,10,14);c.restore();}}
     if(s.levels.pulse){c.strokeStyle="rgba(70,199,255,.6)";c.lineWidth=2;c.setLineDash([3,9]);c.beginPath();c.arc(0,0,72,0,T);c.stroke();c.setLineDash([]);}
-    if(s.aura?.remaining>0||s.permanentAssist){c.strokeStyle="#8eeaff";c.lineWidth=1.8;c.setLineDash([8,5]);c.beginPath();c.arc(0,0,79,0,T);c.stroke();}
+    if(s.lith?.remaining>0||s.permanentAssist){c.strokeStyle="#8eeaff";c.lineWidth=1.8;c.setLineDash([8,5]);c.beginPath();c.arc(0,0,79,0,T);c.stroke();}
     c.restore();
   };
   const decoratedEnemy=R.enemy;

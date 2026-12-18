@@ -1,7 +1,10 @@
-/* Cambiar BUILD al publicar una actualización. Nunca elimina cachés de otras apps. */
-const PREFIX =
-  "nucleo-horizonte-v4-" + new URL(self.registration.scope).pathname + "-";
-const BUILD = PREFIX + "20261117-diseno-4";
+/* Cambiar BUILD al publicar una actualización. Nunca elimina cachés de otras apps:
+   solo las de este juego en este mismo ámbito (prefijo actual y prefijos anteriores del proyecto). */
+const SCOPE = new URL(self.registration.scope).pathname;
+const PREFIX = "nucleo-ultima-luz-" + SCOPE + "-";
+// Hasta la v5.0 el proyecto se llamaba "nucleo-horizonte": sus cachés se limpian al activar.
+const OLD_PREFIXES = ["nucleo-horizonte-v4-" + SCOPE + "-"];
+const BUILD = PREFIX + "20261217-orden-2";
 const PORTRAITS = ["base", "talk", "focus", "command", "worry", "alarm", "surprise", "think", "idea", "cheer", "peace", "laugh"].map(
   (k) => "assets/LITH/web/lith-" + k + ".webp",
 );
@@ -19,7 +22,7 @@ const FILES = [
   "js/renderer.js",
   "js/platform.js",
   "js/presentation.js",
-  "js/aura.js",
+  "js/lith-companion.js",
   "js/lith.js",
   "js/app.js",
   "manifest.webmanifest",
@@ -39,7 +42,7 @@ self.addEventListener("activate", (event) => {
       .then((keys) =>
         Promise.all(
           keys
-            .filter((k) => k.startsWith(PREFIX) && k !== BUILD)
+            .filter((k) => k !== BUILD && [PREFIX, ...OLD_PREFIXES].some((p) => k.startsWith(p)))
             .map((k) => caches.delete(k)),
         ),
       )

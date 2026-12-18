@@ -15,16 +15,16 @@
   const lith = Object.fromEntries(
     [["combat", "lithCombat"], ["shop", "lithShop"], ["story", "lithStory"], ["results", "lithResults"]].map(([k, id]) => [k, new N.LithPortrait($(id), prefs)]),
   );
-  const aura = new N.AuraCompanion(prefs, audio, (message, state, expression) => {
-    $("auraSubtitle").textContent = message || "";
-    $("auraPanel").dataset.state = state || "idle";
+  const companion = new N.LithCompanion(prefs, audio, (message, state, expression) => {
+    $("lithSubtitle").textContent = message || "";
+    $("lithPanel").dataset.state = state || "idle";
     if (message) lith.combat.set(expression || "talk");
     syncCompanionPanel();
   });
   function syncCompanionPanel() {
-    const s = engine.s, talking = !!$("auraSubtitle").textContent;
+    const s = engine.s, talking = !!$("lithSubtitle").textContent;
     if (!talking) lith.combat.set(s.auto ? "focus" : "base");
-    $("auraPanel").classList.toggle("show", s.phase === "combat" && (talking || s.auto));
+    $("lithPanel").classList.toggle("show", s.phase === "combat" && (talking || s.auto));
   }
   let previous = performance.now(),
     remainder = 0,
@@ -79,11 +79,11 @@
   });
   function event(type, data) {
     renderer.event(type, data, engine.s);
-    aura.event(type, data, engine.s);
-    if (type.startsWith("aura")) { updateTouch(); updateHUD(); }
-    if (["auraWarning", "auraReady"].includes(type)) audio.effect("ready");
-    if (type === "auraActive") audio.effect("ui");
-    if (type === "auraEnd") { releaseInput(); audio.effect("ready"); }
+    companion.event(type, data, engine.s);
+    if (type.startsWith("lith")) { updateTouch(); updateHUD(); }
+    if (["lithWarning", "lithReady"].includes(type)) audio.effect("ready");
+    if (type === "lithActive") audio.effect("ui");
+    if (type === "lithEnd") { releaseInput(); audio.effect("ready"); }
     if (type === "checkpoint") saveCheckpoint();
     if (type === "chapterEnd") {
       N.storage.completeChapter(engine.s);
@@ -131,7 +131,7 @@
       audio.setMood(data.boss ? "boss" : engine.s.playlist === "campaign" && engine.s.chapter >= 4 ? "advanced" : "combat");
       if (engine.s.playlist === "campaign" && engine.s.chapter === 1) {
         const hint = ["Apunta al perímetro y mantén clic. Con flechas y X también puedes defender el nodo.", "Pulsa Espacio cuando entren en el anillo: el pulso empuja e intercepta proyectiles.", "Asistencia cargada: pulsa A. LITH tomará el control durante ocho segundos."][engine.s.stage - 1];
-        aura.say?.("tutorial-" + engine.s.stage, hint, 75, 12);
+        companion.say?.("tutorial-" + engine.s.stage, hint, 75, 12);
       }
     }
     if (type === "bossPhase") {
@@ -212,7 +212,7 @@
     "leftHanded",
     "touchStick",
     "wakeLock",
-    "auraVoice",
+    "lithVoice",
     "permanentAssist",
     "holdFire",
   ];
@@ -235,8 +235,8 @@
     $("quality").value = prefs.quality;
     $("motion").value = prefs.motion;
     $("advice").value = prefs.advice;
-    aura.apply?.();
-    $("voiceStatus").textContent = aura.voiceStatus?.() || "La voz depende de las voces españolas locales del navegador. Si no están disponibles, LITH usa subtítulos y una señal breve.";
+    companion.apply?.();
+    $("voiceStatus").textContent = companion.voiceStatus?.() || "La voz depende de las voces españolas locales del navegador. Si no están disponibles, LITH usa subtítulos y una señal breve.";
     audio.apply();
     platform.syncWake();
     renderer.resize();
@@ -261,8 +261,8 @@
   function setAim(auto) {
     if (engine.s.phase !== "combat") return;
     releaseInput();
-    if (auto) { if (!engine.activateAura()) audio.effect("denied"); }
-    else engine.cancelAura();
+    if (auto) { if (!engine.activateLith()) audio.effect("denied"); }
+    else engine.cancelLith();
     updateTouch();
     updateHUD();
     audio.effect("ui");
@@ -298,7 +298,7 @@
     releaseInput();
     renderer.clear();
     lastShop = "";
-    aura.clear();
+    companion.clear();
     engine.reset(prefs.mode, prefs.permanentAssist, prefs.priority);
     engine.start();
     audio.unlock().then((ok) => {
@@ -325,13 +325,13 @@
     showDialog("storyDialog");
   }
   function launchCampaign(chapter = 1, replay = false) {
-    closeDialogs(); releaseInput(); aura.clear(); renderer.clear(); result = null; lastPhase = "";
+    closeDialogs(); releaseInput(); companion.clear(); renderer.clear(); result = null; lastPhase = "";
     engine.reset(prefs.mode, prefs.permanentAssist, prefs.priority);
     engine.startCampaign(chapter, replay);
     story(chapter, () => { engine.resume(); audio.unlock(); });
   }
   function retry() {
-    closeDialogs(); releaseInput(); aura.clear(); renderer.clear(); result = null; lastPhase = "";
+    closeDialogs(); releaseInput(); companion.clear(); renderer.clear(); result = null; lastPhase = "";
     if (engine.s.playlist === "campaign") {
       if (engine.retryCheckpoint()) { engine.setAssisted(prefs.permanentAssist); renderPhase(); updateHUD(); return; }
       launchCampaign(engine.s.chapter, engine.s.replay);
@@ -354,7 +354,7 @@
     closeDialogs();
     releaseInput();
     renderer.clear();
-    aura.clear();
+    companion.clear();
     engine.reset(prefs.mode, prefs.permanentAssist, prefs.priority);
     lastPhase = "";
     renderPhase();
@@ -403,9 +403,9 @@
     $("hud").hidden = phase !== "combat";
     $("combatControls").hidden = phase !== "combat";
     $("missionHud").hidden = phase !== "combat" || engine.s.playlist !== "campaign";
-    $("auraPanel").hidden = phase !== "combat";
+    $("lithPanel").hidden = phase !== "combat";
     syncCompanionPanel();
-    aura.pause?.(phase === "paused");
+    companion.pause?.(phase === "paused");
     $("bossHud").hidden = true;
     if (phase !== "combat") {
       $("waveBanner").hidden = true;
@@ -518,7 +518,7 @@
       $("forecastText").textContent = c.objective;
     }
     const damaged = s.hp < s.maxHp * 0.7;
-    $("auraRecommendation").textContent = damaged ? "LITH · Recomiendo reparación: la integridad está por debajo del 70 %. Tú decides." : s.chapter >= 3 && s.playlist === "campaign" ? "LITH · Recomiendo potencia o cadencia para cortar la interferencia y resolver las amenazas especiales." : "LITH · Recomiendo potencia: elimina unidades con menos disparos y libera tu atención.";
+    $("lithRecommendation").textContent = damaged ? "LITH · Recomiendo reparación: la integridad está por debajo del 70 %. Tú decides." : s.chapter >= 3 && s.playlist === "campaign" ? "LITH · Recomiendo potencia o cadencia para cortar la interferencia y resolver las amenazas especiales." : "LITH · Recomiendo potencia: elimina unidades con menos disparos y libera tu atención.";
     if (lith.shop.current !== "idea" && !lith.shop.revert) lith.shop.set("idea");
     renderer.drawPreview?.($("shopPreview"), s);
     for (const u of N.UPGRADES) {
@@ -650,13 +650,13 @@
               { danger: "peligroso", near: "cercano", weak: "débil" }[s.priority]
             }`
           : "Mira manual");
-    const a = s.aura;
+    const a = s.lith;
     $("auto").setAttribute("aria-pressed", String(s.auto));
     $("auto").disabled = s.phase !== "combat" || s.permanentAssist || a.remaining > 0 || a.charge < 100 - 0.00001;
     $("manual").disabled = s.permanentAssist || !a.remaining;
-    $("auraButtonState").textContent = s.permanentAssist ? "PERMANENTE" : a.remaining > 0 ? `ACTIVA · ${Math.ceil(a.remaining)} s` : a.state === "ready" ? "LISTA · A" : `RECARGANDO · ${Math.floor(a.charge)} %`;
-    $("auraCharge").value = a.remaining > 0 ? a.remaining / N.AURA.duration * 100 : a.charge;
-    $("auraActivity").textContent = s.auto ? "CONTROLANDO" : $("auraPanel").dataset.state === "alert" ? "ALERTA" : a.state === "charging" ? "RECUPERANDO ENERGÍA" : "EN LÍNEA";
+    $("lithButtonState").textContent = s.permanentAssist ? "PERMANENTE" : a.remaining > 0 ? `ACTIVA · ${Math.ceil(a.remaining)} s` : a.state === "ready" ? "LISTA · A" : `RECARGANDO · ${Math.floor(a.charge)} %`;
+    $("lithCharge").value = a.remaining > 0 ? a.remaining / N.LITH.duration * 100 : a.charge;
+    $("lithActivity").textContent = s.auto ? "CONTROLANDO" : $("lithPanel").dataset.state === "alert" ? "ALERTA" : a.state === "charging" ? "RECUPERANDO ENERGÍA" : "EN LÍNEA";
     $("manual").setAttribute("aria-pressed", String(!s.auto));
     $("priority").disabled = !s.auto;
     $("priority").value = s.priority;
@@ -857,7 +857,7 @@
   });
   $("recoverClassic").addEventListener("click", () => ask("¿Recuperar el taller clásico?", "Se copiará el taller original a supervivencia con las reglas actuales y sustituirá su checkpoint actual. La campaña y las claves clásicas se conservan.", () => {
     const cp=N.storage.legacyCheckpoint();if(!cp)return;
-    N.storage.saveCheckpoint(cp.state);result=null;aura.clear();renderer.clear();lastPhase="";engine.restore(cp);engine.setAssisted(prefs.permanentAssist);audio.unlock();
+    N.storage.saveCheckpoint(cp.state);result=null;companion.clear();renderer.clear();lastPhase="";engine.restore(cp);engine.setAssisted(prefs.permanentAssist);audio.unlock();
   }));
   $("next").addEventListener("click", () => {
     if (engine.s.playlist === "campaign" && engine.s.mission.completed && !engine.s.pendingRelic) {
@@ -875,12 +875,12 @@
   $("continueCampaign").addEventListener("click", () => {
     const cp = N.storage.checkpoint("campaign");
     if (!cp) { renderMenu(); toast("No hay un checkpoint de campaña válido."); return; }
-    result = null; renderer.clear(); aura.clear(); lastPhase = ""; releaseInput();
+    result = null; renderer.clear(); companion.clear(); lastPhase = ""; releaseInput();
     engine.restore(cp); engine.setAssisted(prefs.permanentAssist); renderPhase(); updateHUD(); audio.unlock();
   });
   $("chaptersButton").addEventListener("click", renderChapters);
   $("nextChapter").addEventListener("click", () => {
-    aura.clear(); renderer.clear(); result = null;
+    companion.clear(); renderer.clear(); result = null;
     engine.enterChapterWorkshop();
   });
   function endStory() {
@@ -1154,9 +1154,9 @@
       }
     } else remainder = 0;
     const visualDt = engine.s.phase === "paused" ? 0 : dt;
-    aura.update(document.hidden ? 0 : visualDt, engine.s);
-    if (engine.s.auto) $("auraPanel").dataset.state = "controlling";
-    else if (!$("auraSubtitle").textContent) $("auraPanel").dataset.state = engine.s.aura.state === "charging" ? "charging" : "idle";
+    companion.update(document.hidden ? 0 : visualDt, engine.s);
+    if (engine.s.auto) $("lithPanel").dataset.state = "controlling";
+    else if (!$("lithSubtitle").textContent) $("lithPanel").dataset.state = engine.s.lith.state === "charging" ? "charging" : "idle";
     if (engine.s.phase === "combat" && !document.hidden && (engine.s.auto !== lastAuto)) { lastAuto = engine.s.auto; syncCompanionPanel(); }
     for (const portrait of Object.values(lith)) portrait.update(visualDt);
     renderer.draw(engine, visualDt, raw);
@@ -1187,7 +1187,7 @@
   $("pulse").addEventListener("focus", () => { renderer.pulsePreview = true; });
   $("pulse").addEventListener("blur", () => { renderer.pulsePreview = false; });
   const layoutObserver = new ResizeObserver(() => renderer.layout());
-  for (const id of ["hud", "missionHud", "combatControls", "bossHud", "joystick", "shieldStatus", "auraPanel", "toast"]) layoutObserver.observe($(id));
+  for (const id of ["hud", "missionHud", "combatControls", "bossHud", "joystick", "shieldStatus", "lithPanel", "toast"]) layoutObserver.observe($(id));
   createShop();
   applyPreferences();
   renderPhase();
@@ -1195,5 +1195,5 @@
   platform.registerOffline();
   requestAnimationFrame(frame);
   // Acceso de diagnóstico para las pruebas incluidas; no hay comandos remotos ni telemetría.
-  N.app = { engine, renderer, audio, aura, platform, prefs };
+  N.app = { engine, renderer, audio, companion, platform, prefs };
 })();
