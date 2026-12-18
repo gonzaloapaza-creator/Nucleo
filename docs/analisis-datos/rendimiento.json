@@ -1,0 +1,815 @@
+{
+ "runs": [
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 30,
+   "firing": false,
+   "quality": "high",
+   "fps": 60.00996015936255,
+   "frameMsAvg": 16.66390041493776,
+   "frameMsP95": 16.899999999999636,
+   "drawMsAvg": 0.7342975188877957,
+   "drawMsP95": 1.100000023841858,
+   "updateMsAvg": 0.052066113830597935,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.007692308871300666,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.001098900705903441,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.11923077145775596,
+     "callsPerFrame": 30
+    },
+    "enemy": {
+     "msPerFrame": 0.5170329671639663,
+     "callsPerFrame": 30
+    },
+    "bolt": {
+     "msPerFrame": 0.008791208922208011,
+     "callsPerFrame": 0.31868131868131866
+    },
+    "core": {
+     "msPerFrame": 0.037362637755635024,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "effects": {
+     "msPerFrame": 0.010989010334014893,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.009890108973115356,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.006043955519959167,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.24010989430186513,
+     "callsPerFrame": 34
+    },
+    "plate": {
+     "msPerFrame": 0.08956043733345283,
+     "callsPerFrame": 34
+    },
+    "glow": {
+     "msPerFrame": 0.0016483513863532098,
+     "callsPerFrame": 0.31868131868131866
+    }
+   },
+   "enemies": 30,
+   "shots": 0,
+   "kills": 0,
+   "particles": 0,
+   "rings": 4,
+   "decals": 0,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 60,
+   "firing": false,
+   "quality": "high",
+   "fps": 60.01593784241458,
+   "frameMsAvg": 16.662240663900416,
+   "frameMsP95": 16.80000000000109,
+   "drawMsAvg": 0.9512396666629255,
+   "drawMsP95": 1.5999999046325684,
+   "updateMsAvg": 0.045867772141763984,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.007692306906312376,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0016483520413493062,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.1686813228732937,
+     "callsPerFrame": 60
+    },
+    "enemy": {
+     "msPerFrame": 0.7697802186012268,
+     "callsPerFrame": 60
+    },
+    "bolt": {
+     "msPerFrame": 0.011538462324456855,
+     "callsPerFrame": 0.9725274725274725
+    },
+    "core": {
+     "msPerFrame": 0.027472526817531377,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "effects": {
+     "msPerFrame": 0.015384615122616947,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.007142858845846993,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.009340658947661683,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.39120879212578574,
+     "callsPerFrame": 67
+    },
+    "plate": {
+     "msPerFrame": 0.13901098809399448,
+     "callsPerFrame": 67
+    },
+    "glow": {
+     "msPerFrame": 0.0021978020668029785,
+     "callsPerFrame": 0.9725274725274725
+    }
+   },
+   "enemies": 60,
+   "shots": 0,
+   "kills": 0,
+   "particles": 0,
+   "rings": 7,
+   "decals": 0,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 110,
+   "firing": false,
+   "quality": "high",
+   "fps": 60.014443310008204,
+   "frameMsAvg": 16.662655601659754,
+   "frameMsP95": 16.799999999999272,
+   "drawMsAvg": 1.3876033036176822,
+   "drawMsP95": 2.299999952316284,
+   "updateMsAvg": 0.08016528718727679,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.007692308871300666,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0016483513863532098,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.2587912108871963,
+     "callsPerFrame": 110
+    },
+    "enemy": {
+     "msPerFrame": 1.12692307639908,
+     "callsPerFrame": 110
+    },
+    "bolt": {
+     "msPerFrame": 0.00934065763766949,
+     "callsPerFrame": 1.60989010989011
+    },
+    "core": {
+     "msPerFrame": 0.0302197834947607,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "effects": {
+     "msPerFrame": 0.013186812400817871,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.0065934062004089355,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.008241756931766049,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.5445054835015601,
+     "callsPerFrame": 124
+    },
+    "plate": {
+     "msPerFrame": 0.20769231005029365,
+     "callsPerFrame": 124
+    },
+    "glow": {
+     "msPerFrame": 0.0021978020668029785,
+     "callsPerFrame": 1.60989010989011
+    }
+   },
+   "enemies": 110,
+   "shots": 0,
+   "kills": 0,
+   "particles": 2,
+   "rings": 14,
+   "decals": 0,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 30,
+   "firing": true,
+   "quality": "high",
+   "fps": 60.014443310008204,
+   "frameMsAvg": 16.662655601659754,
+   "frameMsP95": 16.799999999999272,
+   "drawMsAvg": 0.8376033074599653,
+   "drawMsP95": 1.3000000715255737,
+   "updateMsAvg": 0.14173553502264102,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.008791210232200204,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.002747253402248844,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.09780219688520327,
+     "callsPerFrame": 30
+    },
+    "enemy": {
+     "msPerFrame": 0.4423076929626884,
+     "callsPerFrame": 30
+    },
+    "bolt": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "core": {
+     "msPerFrame": 0.034065932362944217,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.018131867869869693,
+     "callsPerFrame": 2.4615384615384617
+    },
+    "effects": {
+     "msPerFrame": 0.08131867843669849,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.008241759551750435,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.0016483513863532098,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.1895604336654747,
+     "callsPerFrame": 30.686813186813186
+    },
+    "plate": {
+     "msPerFrame": 0.0813186777817024,
+     "callsPerFrame": 31.664835164835164
+    },
+    "glow": {
+     "msPerFrame": 0.003846153453156188,
+     "callsPerFrame": 2.532967032967033
+    }
+   },
+   "enemies": 30,
+   "shots": 68,
+   "kills": 59,
+   "particles": 45,
+   "rings": 0,
+   "decals": 14,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 60,
+   "firing": true,
+   "quality": "high",
+   "fps": 60.014443310008154,
+   "frameMsAvg": 16.662655601659768,
+   "frameMsP95": 16.80000000000291,
+   "drawMsAvg": 1.1041322281537962,
+   "drawMsP95": 1.7999999523162842,
+   "updateMsAvg": 0.14710744057805086,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.0076923075613084735,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0016483520413493062,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.142307691521697,
+     "callsPerFrame": 60
+    },
+    "enemy": {
+     "msPerFrame": 0.7032967039516994,
+     "callsPerFrame": 60
+    },
+    "bolt": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "core": {
+     "msPerFrame": 0.03131868092568366,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.023626375984359575,
+     "callsPerFrame": 2.4615384615384617
+    },
+    "effects": {
+     "msPerFrame": 0.06593406724405813,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.007142856880858704,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.0032967027727064196,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.2939560446110401,
+     "callsPerFrame": 61.81868131868132
+    },
+    "plate": {
+     "msPerFrame": 0.11593406344508077,
+     "callsPerFrame": 62.2032967032967
+    },
+    "glow": {
+     "msPerFrame": 0.00439560544359815,
+     "callsPerFrame": 1.9395604395604396
+    }
+   },
+   "enemies": 60,
+   "shots": 176,
+   "kills": 169,
+   "particles": 35,
+   "rings": 0,
+   "decals": 14,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 110,
+   "firing": true,
+   "quality": "high",
+   "fps": 60.0159378424145,
+   "frameMsAvg": 16.662240663900437,
+   "frameMsP95": 16.799999999995634,
+   "drawMsAvg": 1.4950413211318088,
+   "drawMsP95": 2.600000023841858,
+   "updateMsAvg": 0.2194214837610229,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.0071428575358548005,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0016483520413493062,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.19725274843174023,
+     "callsPerFrame": 110.24175824175825
+    },
+    "enemy": {
+     "msPerFrame": 0.9554945060185024,
+     "callsPerFrame": 110.24175824175825
+    },
+    "bolt": {
+     "msPerFrame": 0.005494505494505495,
+     "callsPerFrame": 1.1373626373626373
+    },
+    "core": {
+     "msPerFrame": 0.025274724750728398,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.007692306906312376,
+     "callsPerFrame": 2.1043956043956045
+    },
+    "effects": {
+     "msPerFrame": 0.0884615372825455,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.006593406855405032,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.0032967040826986124,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.42747251804058367,
+     "callsPerFrame": 112.55494505494505
+    },
+    "plate": {
+     "msPerFrame": 0.16648352015149462,
+     "callsPerFrame": 115.85164835164835
+    },
+    "glow": {
+     "msPerFrame": 0.0049450548140557255,
+     "callsPerFrame": 5.989010989010989
+    }
+   },
+   "enemies": 111,
+   "shots": 284,
+   "kills": 325,
+   "particles": 115,
+   "rings": 3,
+   "decals": 14,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "SwiftShader (GPU software)",
+   "count": 110,
+   "firing": true,
+   "quality": "low",
+   "fps": 60.0159378424145,
+   "frameMsAvg": 16.662240663900437,
+   "frameMsP95": 16.799999999995634,
+   "drawMsAvg": 1.378512394329733,
+   "drawMsP95": 2.200000047683716,
+   "updateMsAvg": 0.1938016547644434,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.005494504184513301,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0032967040826986124,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.2406593436723227,
+     "callsPerFrame": 110
+    },
+    "enemy": {
+     "msPerFrame": 1.0423076886397142,
+     "callsPerFrame": 110
+    },
+    "bolt": {
+     "msPerFrame": 0.0005494506804497687,
+     "callsPerFrame": 0.04945054945054945
+    },
+    "core": {
+     "msPerFrame": 0.03131868289067195,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.009890110938103644,
+     "callsPerFrame": 2.28021978021978
+    },
+    "effects": {
+     "msPerFrame": 0.034065932362944217,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.010439561618553413,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.4703296789756188,
+     "callsPerFrame": 115.42307692307692
+    },
+    "plate": {
+     "msPerFrame": 0.16373626740424188,
+     "callsPerFrame": 116.58791208791209
+    },
+    "glow": {
+     "msPerFrame": 0.0016483520413493062,
+     "callsPerFrame": 2.769230769230769
+    }
+   },
+   "enemies": 110,
+   "shots": 392,
+   "kills": 478,
+   "particles": 2,
+   "rings": 0,
+   "decals": 5,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "sin GPU (--disable-gpu)",
+   "count": 30,
+   "firing": true,
+   "quality": "high",
+   "fps": 60.00099586715133,
+   "frameMsAvg": 16.66639004149377,
+   "frameMsP95": 16.700000000000728,
+   "drawMsAvg": 0.7731404944884875,
+   "drawMsP95": 1.2999999523162842,
+   "updateMsAvg": 0.12355371743194328,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.009340659602657779,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.003296703427702516,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.08461538775936588,
+     "callsPerFrame": 30
+    },
+    "enemy": {
+     "msPerFrame": 0.4005494563134162,
+     "callsPerFrame": 30
+    },
+    "bolt": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "core": {
+     "msPerFrame": 0.03296703165704078,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.018131867869869693,
+     "callsPerFrame": 2.467032967032967
+    },
+    "effects": {
+     "msPerFrame": 0.08131868105668288,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.0071428575358548005,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.006043955519959167,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.16538461289563022,
+     "callsPerFrame": 28.516483516483518
+    },
+    "plate": {
+     "msPerFrame": 0.05934065514868432,
+     "callsPerFrame": 30.516483516483518
+    },
+    "glow": {
+     "msPerFrame": 0.0032967040826986124,
+     "callsPerFrame": 3.5604395604395602
+    }
+   },
+   "enemies": 30,
+   "shots": 68,
+   "kills": 63,
+   "particles": 55,
+   "rings": 0,
+   "decals": 14,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "sin GPU (--disable-gpu)",
+   "count": 110,
+   "firing": true,
+   "quality": "high",
+   "fps": 60.00099586715132,
+   "frameMsAvg": 16.666390041493777,
+   "frameMsP95": 16.799999999999272,
+   "drawMsAvg": 1.4223140492912167,
+   "drawMsP95": 2.6999999284744263,
+   "updateMsAvg": 0.2028925660227941,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.008791206957219721,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.0005494500254536723,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.21648351766250945,
+     "callsPerFrame": 110
+    },
+    "enemy": {
+     "msPerFrame": 0.9472527458117559,
+     "callsPerFrame": 110
+    },
+    "bolt": {
+     "msPerFrame": 0.006593405545412839,
+     "callsPerFrame": 0.26373626373626374
+    },
+    "core": {
+     "msPerFrame": 0.03131868092568366,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.008241758896754338,
+     "callsPerFrame": 2.2857142857142856
+    },
+    "effects": {
+     "msPerFrame": 0.06703296860495767,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.005494506149501591,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.007692308871300666,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.39120879278078186,
+     "callsPerFrame": 108.37912087912088
+    },
+    "plate": {
+     "msPerFrame": 0.15439561435154506,
+     "callsPerFrame": 110.6043956043956
+    },
+    "glow": {
+     "msPerFrame": 0.0027472527472527475,
+     "callsPerFrame": 4.049450549450549
+    }
+   },
+   "enemies": 110,
+   "shots": 175,
+   "kills": 219,
+   "particles": 41,
+   "rings": 0,
+   "decals": 14,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  },
+  {
+   "gpu": "sin GPU (--disable-gpu)",
+   "count": 110,
+   "firing": true,
+   "quality": "low",
+   "fps": 60.00099586715129,
+   "frameMsAvg": 16.666390041493784,
+   "frameMsP95": 16.799999999999272,
+   "drawMsAvg": 1.3309917331727084,
+   "drawMsP95": 2.399999976158142,
+   "updateMsAvg": 0.20578512918850608,
+   "methods": {
+    "buildBackground": {
+     "msPerFrame": 0.008241758896754338,
+     "callsPerFrame": 1
+    },
+    "stage": {
+     "msPerFrame": 0.004395603478609861,
+     "callsPerFrame": 1
+    },
+    "telegraph": {
+     "msPerFrame": 0,
+     "callsPerFrame": 0
+    },
+    "shadow": {
+     "msPerFrame": 0.20109889991990812,
+     "callsPerFrame": 110
+    },
+    "enemy": {
+     "msPerFrame": 0.9659340630520831,
+     "callsPerFrame": 110
+    },
+    "bolt": {
+     "msPerFrame": 0.006593407510401128,
+     "callsPerFrame": 1.5164835164835164
+    },
+    "core": {
+     "msPerFrame": 0.026923078757065993,
+     "callsPerFrame": 1
+    },
+    "ray": {
+     "msPerFrame": 0.005494506149501591,
+     "callsPerFrame": 2.098901098901099
+    },
+    "effects": {
+     "msPerFrame": 0.037362637755635024,
+     "callsPerFrame": 1
+    },
+    "reticle": {
+     "msPerFrame": 0.004395603478609861,
+     "callsPerFrame": 1
+    },
+    "overlay": {
+     "msPerFrame": 0.0032967040826986124,
+     "callsPerFrame": 1
+    },
+    "hull": {
+     "msPerFrame": 0.4120879101229238,
+     "callsPerFrame": 111.41758241758242
+    },
+    "plate": {
+     "msPerFrame": 0.15549450981747973,
+     "callsPerFrame": 113.02197802197803
+    },
+    "glow": {
+     "msPerFrame": 0.0010989013608995375,
+     "callsPerFrame": 4.675824175824176
+    }
+   },
+   "enemies": 110,
+   "shots": 283,
+   "kills": 375,
+   "particles": 0,
+   "rings": 0,
+   "decals": 5,
+   "dpr": 1,
+   "canvas": [
+    1366,
+    768
+   ]
+  }
+ ],
+ "browser": "159.0.4402.55"
+}

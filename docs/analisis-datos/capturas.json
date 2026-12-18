@@ -1,0 +1,741 @@
+{
+ "browser": "159.0.4402.55",
+ "runs": [
+  {
+   "viewport": "1366x768",
+   "shots": {
+    "1-menu": "docs/analisis-capturas/1366x768-1-menu.png",
+    "2-historia": "docs/analisis-capturas/1366x768-2-historia.png",
+    "3-combate-c1": "docs/analisis-capturas/1366x768-3-combate-c1.png",
+    "4-taller": "docs/analisis-capturas/1366x768-4-taller.png",
+    "5-combate-c5-jefe": "docs/analisis-capturas/1366x768-5-combate-c5-jefe.png"
+   },
+   "measures": {
+    "menu": {
+     "viewport": [
+      1366,
+      768
+     ],
+     "dpr": 1,
+     "coarse": false,
+     "screen": "menu",
+     "scale": 0.913,
+     "playfieldDiameterPx": 628,
+     "playfieldShareOfHeight": 82,
+     "spawnCircleDiameterPx": 537,
+     "enemyDiameterPx": {
+      "scout": 26.1,
+      "fast": 21.4,
+      "tank": 40.2,
+      "shooter": 30.9,
+      "splitter": 34.7,
+      "support": 30.9,
+      "fragment": 14.2,
+      "boss": 56.6
+     },
+     "uiTopBandPx": 0,
+     "uiBottomBandPx": 0,
+     "uiBandsShareOfHeight": 0,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": null,
+      "#missionHud": null,
+      "#bossHud": null,
+      "#auraPanel": null,
+      "#combatControls": null,
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": null,
+      "#pulse": null,
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mantén pulsado sobre el campo para disparar",
+      "aura": "LISTA · A",
+      "subtitle": "",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "historia": {
+     "text": "R-04 alimenta el último refugio de una ciudad industrial. Sus máquinas de mantenimiento han empezado a atacar los sistemas que debían proteger.\n\nLITH: Operador de emergencia identificado. Soy la inteligencia auxiliar. He aislado parte de mi red para mantener este enlace a salvo.\n\nTú controlas la torreta de la cámara principal. Apunta y mantén clic para disparar; el pulso se activa con Espacio. En la tercera fase te guiaré para usar mi asistencia temporal."
+    },
+    "combateC1": {
+     "viewport": [
+      1366,
+      768
+     ],
+     "dpr": 1,
+     "coarse": false,
+     "screen": "combat",
+     "scale": 0.922,
+     "playfieldDiameterPx": 635,
+     "playfieldShareOfHeight": 83,
+     "spawnCircleDiameterPx": 542,
+     "enemyDiameterPx": {
+      "scout": 26.4,
+      "fast": 21.6,
+      "tank": 40.6,
+      "shooter": 31.2,
+      "splitter": 35,
+      "support": 31.2,
+      "fragment": 14.4,
+      "boss": 57.2
+     },
+     "uiTopBandPx": 241,
+     "uiBottomBandPx": 254,
+     "uiBandsShareOfHeight": 64,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": {
+       "x": 16,
+       "y": 12,
+       "w": 1334,
+       "h": 90,
+       "bottom": 102,
+       "right": 1350
+      },
+      "#missionHud": {
+       "x": 16,
+       "y": 112,
+       "w": 244,
+       "h": 129,
+       "bottom": 241,
+       "right": 260
+      },
+      "#bossHud": null,
+      "#auraPanel": {
+       "x": 16,
+       "y": 514,
+       "w": 244,
+       "h": 98,
+       "bottom": 612,
+       "right": 260
+      },
+      "#combatControls": {
+       "x": 16,
+       "y": 628,
+       "w": 1334,
+       "h": 124,
+       "bottom": 752,
+       "right": 1350
+      },
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": {
+       "x": 16,
+       "y": 628,
+       "w": 244,
+       "h": 124,
+       "bottom": 752,
+       "right": 260
+      },
+      "#pulse": {
+       "x": 1164,
+       "y": 676,
+       "w": 186,
+       "h": 76,
+       "bottom": 752,
+       "right": 1350
+      },
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mantén pulsado sobre el campo para disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "taller": {
+     "viewport": [
+      1366,
+      768
+     ],
+     "dpr": 1,
+     "coarse": false,
+     "screen": "shop",
+     "scale": 0.983,
+     "playfieldDiameterPx": 676,
+     "playfieldShareOfHeight": 88,
+     "spawnCircleDiameterPx": 578,
+     "enemyDiameterPx": {
+      "scout": 28.1,
+      "fast": 23,
+      "tank": 43.2,
+      "shooter": 33.2,
+      "splitter": 37.3,
+      "support": 33.2,
+      "fragment": 15.3,
+      "boss": 60.9
+     },
+     "uiTopBandPx": 0,
+     "uiBottomBandPx": 0,
+     "uiBandsShareOfHeight": 0,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": null,
+      "#missionHud": null,
+      "#bossHud": null,
+      "#auraPanel": null,
+      "#combatControls": null,
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": null,
+      "#pulse": null,
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mantén pulsado sobre el campo para disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "combateC5": {
+     "viewport": [
+      1366,
+      768
+     ],
+     "dpr": 1,
+     "coarse": false,
+     "screen": "combat",
+     "scale": 0.922,
+     "playfieldDiameterPx": 635,
+     "playfieldShareOfHeight": 83,
+     "spawnCircleDiameterPx": 542,
+     "enemyDiameterPx": {
+      "scout": 26.4,
+      "fast": 21.6,
+      "tank": 40.6,
+      "shooter": 31.2,
+      "splitter": 35,
+      "support": 31.2,
+      "fragment": 14.4,
+      "boss": 57.2
+     },
+     "uiTopBandPx": 344,
+     "uiBottomBandPx": 254,
+     "uiBandsShareOfHeight": 78,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": {
+       "x": 16,
+       "y": 12,
+       "w": 1334,
+       "h": 90,
+       "bottom": 102,
+       "right": 1350
+      },
+      "#missionHud": {
+       "x": 16,
+       "y": 112,
+       "w": 244,
+       "h": 129,
+       "bottom": 241,
+       "right": 260
+      },
+      "#bossHud": {
+       "x": 16,
+       "y": 268,
+       "w": 244,
+       "h": 76,
+       "bottom": 344,
+       "right": 260
+      },
+      "#auraPanel": {
+       "x": 16,
+       "y": 514,
+       "w": 244,
+       "h": 98,
+       "bottom": 612,
+       "right": 260
+      },
+      "#combatControls": {
+       "x": 16,
+       "y": 628,
+       "w": 1334,
+       "h": 124,
+       "bottom": 752,
+       "right": 1350
+      },
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": {
+       "x": 16,
+       "y": 628,
+       "w": 244,
+       "h": 124,
+       "bottom": 752,
+       "right": 260
+      },
+      "#pulse": {
+       "x": 1164,
+       "y": 676,
+       "w": 186,
+       "h": 76,
+       "bottom": 752,
+       "right": 1350
+      },
+      "#toast": {
+       "x": 16,
+       "y": 344,
+       "w": 244,
+       "h": 61,
+       "bottom": 405,
+       "right": 260
+      },
+      "#waveBanner": {
+       "x": 1028,
+       "y": 597,
+       "w": 314,
+       "h": 69,
+       "bottom": 666,
+       "right": 1342
+      }
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mantén pulsado sobre el campo para disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    }
+   },
+   "state1": {
+    "phase": "combat",
+    "chapter": 1,
+    "stage": 1,
+    "enemies": 3
+   },
+   "state2": {
+    "phase": "shop",
+    "chapter": 1,
+    "stage": 1,
+    "enemies": 0
+   },
+   "state3": {
+    "phase": "combat",
+    "chapter": 5,
+    "stage": 3,
+    "enemies": 4
+   }
+  },
+  {
+   "viewport": "390x844",
+   "shots": {
+    "1-menu": "docs/analisis-capturas/390x844-1-menu.png",
+    "2-historia": "docs/analisis-capturas/390x844-2-historia.png",
+    "3-combate-c1": "docs/analisis-capturas/390x844-3-combate-c1.png",
+    "4-taller": "docs/analisis-capturas/390x844-4-taller.png",
+    "5-combate-c5-jefe": "docs/analisis-capturas/390x844-5-combate-c5-jefe.png"
+   },
+   "measures": {
+    "menu": {
+     "viewport": [
+      390,
+      844
+     ],
+     "dpr": 2,
+     "coarse": true,
+     "screen": "menu",
+     "scale": 0.512,
+     "playfieldDiameterPx": 352,
+     "playfieldShareOfHeight": 42,
+     "spawnCircleDiameterPx": 301,
+     "enemyDiameterPx": {
+      "scout": 14.6,
+      "fast": 12,
+      "tank": 22.5,
+      "shooter": 17.3,
+      "splitter": 19.4,
+      "support": 17.3,
+      "fragment": 8,
+      "boss": 31.7
+     },
+     "uiTopBandPx": 0,
+     "uiBottomBandPx": 0,
+     "uiBandsShareOfHeight": 0,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": null,
+      "#missionHud": null,
+      "#bossHud": null,
+      "#auraPanel": null,
+      "#combatControls": null,
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": null,
+      "#pulse": null,
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mueve el joystick para apuntar y disparar",
+      "aura": "LISTA · A",
+      "subtitle": "",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "historia": {
+     "text": "R-04 alimenta el último refugio de una ciudad industrial. Sus máquinas de mantenimiento han empezado a atacar los sistemas que debían proteger.\n\nLITH: Operador de emergencia identificado. Soy la inteligencia auxiliar. He aislado parte de mi red para mantener este enlace a salvo.\n\nTú controlas la torreta de la cámara principal. Apunta y mantén clic para disparar; el pulso se activa con Espacio. En la tercera fase te guiaré para usar mi asistencia temporal."
+    },
+    "combateC1": {
+     "viewport": [
+      390,
+      844
+     ],
+     "dpr": 2,
+     "coarse": true,
+     "screen": "combat",
+     "scale": 0.532,
+     "playfieldDiameterPx": 366,
+     "playfieldShareOfHeight": 43,
+     "spawnCircleDiameterPx": 313,
+     "enemyDiameterPx": {
+      "scout": 15.2,
+      "fast": 12.4,
+      "tank": 23.4,
+      "shooter": 18,
+      "splitter": 20.2,
+      "support": 18,
+      "fragment": 8.3,
+      "boss": 33
+     },
+     "uiTopBandPx": 214,
+     "uiBottomBandPx": 178,
+     "uiBandsShareOfHeight": 46,
+     "joystickLabelOverlapPx": 4,
+     "elements": {
+      "#hud": {
+       "x": 10,
+       "y": 10,
+       "w": 370,
+       "h": 116,
+       "bottom": 126,
+       "right": 380
+      },
+      "#missionHud": {
+       "x": 10,
+       "y": 132,
+       "w": 370,
+       "h": 82,
+       "bottom": 214,
+       "right": 380
+      },
+      "#bossHud": null,
+      "#auraPanel": {
+       "x": 112,
+       "y": 666,
+       "w": 268,
+       "h": 82,
+       "bottom": 748,
+       "right": 380
+      },
+      "#combatControls": {
+       "x": 10,
+       "y": 775,
+       "w": 370,
+       "h": 56,
+       "bottom": 830,
+       "right": 380
+      },
+      "#joystick": {
+       "x": 20,
+       "y": 678,
+       "w": 78,
+       "h": 78,
+       "bottom": 756,
+       "right": 98
+      },
+      "#stick": {
+       "x": 42,
+       "y": 700,
+       "w": 34,
+       "h": 34,
+       "bottom": 734,
+       "right": 76
+      },
+      ".joystick small": {
+       "x": 21,
+       "y": 730,
+       "w": 76,
+       "h": 14,
+       "bottom": 743,
+       "right": 97
+      },
+      ".aim-panel": {
+       "x": 10,
+       "y": 755,
+       "w": 188,
+       "h": 75,
+       "bottom": 830,
+       "right": 198
+      },
+      "#pulse": {
+       "x": 236,
+       "y": 775,
+       "w": 144,
+       "h": 56,
+       "bottom": 830,
+       "right": 380
+      },
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mueve el joystick para apuntar y disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "taller": {
+     "viewport": [
+      390,
+      844
+     ],
+     "dpr": 2,
+     "coarse": true,
+     "screen": "shop",
+     "scale": 0.532,
+     "playfieldDiameterPx": 366,
+     "playfieldShareOfHeight": 43,
+     "spawnCircleDiameterPx": 313,
+     "enemyDiameterPx": {
+      "scout": 15.2,
+      "fast": 12.4,
+      "tank": 23.4,
+      "shooter": 18,
+      "splitter": 20.2,
+      "support": 18,
+      "fragment": 8.3,
+      "boss": 33
+     },
+     "uiTopBandPx": 0,
+     "uiBottomBandPx": 0,
+     "uiBandsShareOfHeight": 0,
+     "joystickLabelOverlapPx": null,
+     "elements": {
+      "#hud": null,
+      "#missionHud": null,
+      "#bossHud": null,
+      "#auraPanel": null,
+      "#combatControls": null,
+      "#joystick": null,
+      "#stick": null,
+      ".joystick small": null,
+      ".aim-panel": null,
+      "#pulse": null,
+      "#toast": null,
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mueve el joystick para apuntar y disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    },
+    "combateC5": {
+     "viewport": [
+      390,
+      844
+     ],
+     "dpr": 2,
+     "coarse": true,
+     "screen": "combat",
+     "scale": 0.485,
+     "playfieldDiameterPx": 334,
+     "playfieldShareOfHeight": 40,
+     "spawnCircleDiameterPx": 285,
+     "enemyDiameterPx": {
+      "scout": 13.9,
+      "fast": 11.4,
+      "tank": 21.4,
+      "shooter": 16.4,
+      "splitter": 18.4,
+      "support": 16.4,
+      "fragment": 8,
+      "boss": 30.1
+     },
+     "uiTopBandPx": 260,
+     "uiBottomBandPx": 178,
+     "uiBandsShareOfHeight": 52,
+     "joystickLabelOverlapPx": 4,
+     "elements": {
+      "#hud": {
+       "x": 10,
+       "y": 10,
+       "w": 370,
+       "h": 116,
+       "bottom": 126,
+       "right": 380
+      },
+      "#missionHud": {
+       "x": 10,
+       "y": 132,
+       "w": 370,
+       "h": 82,
+       "bottom": 214,
+       "right": 380
+      },
+      "#bossHud": {
+       "x": 10,
+       "y": 220,
+       "w": 370,
+       "h": 40,
+       "bottom": 260,
+       "right": 380
+      },
+      "#auraPanel": {
+       "x": 112,
+       "y": 666,
+       "w": 268,
+       "h": 82,
+       "bottom": 748,
+       "right": 380
+      },
+      "#combatControls": {
+       "x": 10,
+       "y": 775,
+       "w": 370,
+       "h": 56,
+       "bottom": 830,
+       "right": 380
+      },
+      "#joystick": {
+       "x": 20,
+       "y": 678,
+       "w": 78,
+       "h": 78,
+       "bottom": 756,
+       "right": 98
+      },
+      "#stick": {
+       "x": 42,
+       "y": 700,
+       "w": 34,
+       "h": 34,
+       "bottom": 734,
+       "right": 76
+      },
+      ".joystick small": {
+       "x": 21,
+       "y": 730,
+       "w": 76,
+       "h": 14,
+       "bottom": 743,
+       "right": 97
+      },
+      ".aim-panel": {
+       "x": 10,
+       "y": 755,
+       "w": 188,
+       "h": 75,
+       "bottom": 830,
+       "right": 198
+      },
+      "#pulse": {
+       "x": 236,
+       "y": 775,
+       "w": 144,
+       "h": 56,
+       "bottom": 830,
+       "right": 380
+      },
+      "#toast": {
+       "x": 10,
+       "y": 628,
+       "w": 370,
+       "h": 32,
+       "bottom": 660,
+       "right": 380
+      },
+      "#waveBanner": null
+     },
+     "texts": {
+      "pulse": "LISTO · ESPACIO",
+      "hint": "Mueve el joystick para apuntar y disparar",
+      "aura": "LISTA · A",
+      "subtitle": "Enlace defensivo confirmado. Revisa el objetivo del sector.",
+      "pulseTitle": "Pulso · Espacio"
+     },
+     "fonts": {
+      "bahnschriftAvailable": true,
+      "heading": "Bahnschrift, \"Segoe UI Variable Display\", \"Segoe UI\", system-ui, sans-serif",
+      "body": "\"Segoe UI\", system-ui, sans-serif"
+     }
+    }
+   },
+   "state1": {
+    "phase": "combat",
+    "chapter": 1,
+    "stage": 1,
+    "enemies": 3
+   },
+   "state2": {
+    "phase": "shop",
+    "chapter": 1,
+    "stage": 1,
+    "enemies": 0
+   },
+   "state3": {
+    "phase": "combat",
+    "chapter": 5,
+    "stage": 3,
+    "enemies": 2
+   }
+  }
+ ],
+ "errors": []
+}
